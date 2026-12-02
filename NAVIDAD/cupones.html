@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tus cupones, Ana María</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#a8d5cf;--ink:#1b4565;--card:#f7fbf8;--accent:#f2623f;--gold:#f0b45e;--teal:#2e97ae;--soft:#2f6a80;--line:#8fc3bd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11283a;--ink:#eaf4f1;--card:#1b3f57;--accent:#ff7a58;--gold:#f0b45e;--teal:#4fb3c8;--soft:#a9cfd6;--line:#2b5873;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,108vh)}}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 1.3rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.logo i{width:46px;height:46px;border-radius:50%;background:var(--ink);display:block;overflow:hidden;border:3px solid var(--card)}
+.logo i img{width:100%;height:100%;object-fit:cover;display:block}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:20px}
+nav a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,8vw,4.6rem)}
+h2{font-size:clamp(1.8rem,5vw,2.4rem)}
+.intro{padding:6px 0 26px}
+.intro p{margin:14px 0 0;color:var(--soft);max-width:44ch}
+.count{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 18px;padding:10px 0 60px}
+.door{border:0;padding:5px;background:var(--ink);border-radius:70px 70px 10px 10px;cursor:pointer;font:inherit}
+.stage{display:block;position:relative;aspect-ratio:3/4;perspective:800px}
+.in,.panel{position:absolute;inset:0;border-radius:64px 64px 6px 6px}
+.in{background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:.95rem}
+.in img{width:100%;height:100%;object-fit:cover;display:block}
+.in.noimg::after{content:"Foto muy pronto";padding:0 14px}
+.panel{background:var(--c);transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.2,1);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;box-shadow:inset 0 0 0 6px rgba(255,255,255,.16)}
+.panel b{font:700 3.2rem "Barlow Condensed",sans-serif;color:#fff;line-height:1}
+.panel i{position:absolute;right:13%;top:54%;width:13px;height:13px;border-radius:50%;background:var(--gold)}
+.door.open .panel{transform:rotateY(-112deg)}
+.door.lock .panel{filter:saturate(.55) brightness(.92)}
+.door.lock .panel::after{content:"";position:absolute;bottom:14%;left:50%;width:20px;height:16px;margin-left:-10px;border-radius:3px;background:rgba(255,255,255,.85)}
+.door.lock .panel::before{content:"";position:absolute;bottom:calc(14% + 12px);left:50%;width:12px;height:12px;margin-left:-6px;border:3px solid rgba(255,255,255,.85);border-bottom:0;border-radius:8px 8px 0 0}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:5;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(92vw,520px);padding:22px;text-align:center}
+dialog::backdrop{background:rgba(10,30,45,.62)}
+dialog img{width:100%;max-height:58vh;object-fit:contain;border-radius:14px;display:block;margin:14px 0 0}
+dialog p{color:var(--soft);margin:14px 0 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font:700 1.1rem "Barlow Condensed",sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+footer{padding:20px 0 40px;text-align:center;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}.door.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="wrap">
+<header><a class="logo" href="index.html"><i><img src="perfil.jpeg" alt="Ana María" onerror="this.remove()"></i>Ana María</a><nav><a href="index.html">Inicio</a><a href="index.html#dia1">Guía</a></nav></header>
+<main>
+<section class="intro"><h1>Tus cupones</h1><p>Toca una puerta para abrirla. Cada una se abre en su día de diciembre.</p><span class="count" id="count"></span></section>
+<div class="doors" id="doors"></div>
+</main>
+<footer>Con amor, Gabriel</footer>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><h2 id="dt"></h2><img id="di" alt=""><p id="dn" hidden>La foto de este cupón se está preparando.</p><div class="row"><a class="btn" id="dl" href="#">Ver la pista de ese día</a><button class="btn alt" id="dx" type="button">Cerrar</button></div></dialog>
+<script>
+// =================== EDITA AQUÍ ===================
+var ANO = 2026;     // año del calendario
+var LOCK = true;    // true: cada puerta se abre en su fecha de diciembre (la puerta 2 siempre está abierta)
+// Cada puerta N usa la foto dia(N-1).jpeg de esta carpeta (puerta 2 = dia1.jpeg).
+// Para usar otra foto: FOTOS = {5:"otra.jpeg"}. Para un título propio: TITULOS = {5:"Una cena para dos"}.
+var FOTOS = {};
+var TITULOS = {2:"Tu máquina"};
+// ===================================================
+var COL=["#f2623f","#2e97ae","#d9822b","#3a7691"];
+var doors=document.getElementById("doors"),toast=document.getElementById("toast"),dlg=document.getElementById("dlg"),tt;
+function fecha(n){return new Date(ANO,11,n)}
+function falta(n){var k=Math.ceil((fecha(n)-new Date())/864e5);return k<=1?"Falta 1 día":"Faltan "+k+" días"}
+function abierta(n){return !LOCK||n<=2||location.hash=="#prueba"||new Date()>=fecha(n)}
+function foto(n){return FOTOS[n]||"dia"+(n-1)+".jpeg"}
+function msg(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2800)}
+function render(){
+  var h="",ab=0;
+  for(var n=2;n<=31;n++){
+    var ok=abierta(n);if(ok)ab++;
+    h+='<button class="door'+(ok?'':' lock')+'" data-n="'+n+'" aria-label="Puerta '+n+(ok?'':', cerrada')+'"><span class="stage"><span class="in">'+(ok?'<img src="'+foto(n)+'" alt="" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">':'')+'</span><span class="panel" style="--c:'+COL[n%4]+'"><b>'+n+'</b><i></i></span></span></button>';
+  }
+  doors.innerHTML=h;
+  document.getElementById("count").textContent=ab+" de 30 puertas abiertas";
+}
+function ver(n){
+  var im=document.getElementById("di"),nt=document.getElementById("dn");
+  document.getElementById("dt").textContent=TITULOS[n]||"Día "+n;
+  nt.hidden=true;im.hidden=false;
+  im.onerror=function(){im.hidden=true;nt.hidden=false};
+  im.src=foto(n);
+  document.getElementById("dl").href="index.html#dia"+n;
+  dlg.showModal();
+}
+doors.addEventListener("click",function(e){
+  var b=e.target.closest(".door");if(!b)return;
+  var n=+b.dataset.n;
+  if(b.classList.contains("lock")){
+    b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    msg("Esta puerta se abre el "+n+" de diciembre. "+falta(n)+".");
+  }else if(!b.classList.contains("open")){
+    b.classList.add("open");
+  }else ver(n);
+});
+document.getElementById("dx").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+window.addEventListener("hashchange",render);
+render();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  var s=document.getElementById("snow");
+  for(var k=0;k<24;k++){var e=document.createElement("i"),z=3+Math.random()*4;
+    e.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(10+Math.random()*10)+"s;animation-delay:-"+Math.random()*16+"s";
+    s.appendChild(e);}
+}
+</script>
+</body>
+</html>
