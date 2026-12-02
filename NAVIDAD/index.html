@@ -1,1 +1,95 @@
-hola
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad, Ana María</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#a8d5cf;--ink:#1b4565;--card:#f7fbf8;--accent:#f2623f;--gold:#f0b45e;--teal:#2e97ae;--soft:#2f6a80;--line:#8fc3bd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11283a;--ink:#eaf4f1;--card:#1b3f57;--accent:#ff7a58;--gold:#f0b45e;--teal:#4fb3c8;--soft:#a9cfd6;--line:#2b5873;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 1.3rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--ink);display:block}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:20px}
+nav a:hover{color:var(--accent)}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,5.2rem)}
+h2{font-size:clamp(2.2rem,6vw,3.2rem)}
+.hero{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:10px 0 40px}
+.hero svg{width:min(52%,220px);justify-self:center}
+.hero p{max-width:34ch;margin:16px 0 0;color:var(--soft)}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1.1fr;gap:40px;padding-top:10px}.hero svg{width:min(100%,300px)}}
+.btn{display:inline-block;margin-top:24px;padding:13px 26px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.03em;text-decoration:none}
+.btn:hover{background:var(--accent);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:18px 0 56px}
+.days a{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:12px;color:var(--ink);text-decoration:none;font:700 1.5rem "Barlow Condensed",sans-serif}
+.days a.g{background:var(--accent);color:#fff}
+.sec{font:700 1.5rem "Barlow Condensed",sans-serif;margin:40px 0 0}
+.card{background:var(--card);border-radius:22px;padding:30px 24px;max-width:640px;margin:10px auto 0}
+.card img{width:100%;border-radius:14px;display:block;margin:0 0 22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:3px 12px;border-radius:4px;margin-bottom:14px}
+.card p{margin:14px 0 0}
+.steps{padding-left:22px;margin:16px 0 0}.steps li{margin:10px 0}
+.stamp{margin-top:22px;padding-top:16px;border-top:2px dashed var(--line);color:var(--soft);font-size:.95rem}
+.pn{display:flex;justify-content:space-between;max-width:640px;margin:20px auto 0}
+.pn a{color:var(--ink);font-weight:600;text-decoration:none}
+footer{padding:50px 0 40px;text-align:center;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#"><i></i>Ana María</a><nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav></header>
+<main id="app"></main>
+<footer>Con amor, Gabriel</footer>
+</div>
+<script>
+// ===== EDITA AQUÍ =====
+// Día 1 = guía. Desde el día 2: día N = cupón N-1. Foto: dia(N-1).jpeg en la misma carpeta.
+var GUIA = {
+  titulo: "Cómo funciona",
+  intro: "Ana María, este es un regalo hecho para ti. Cada código QR que encuentres abre un cupón sorpresa.",
+  pasos: [
+    "Busca un código QR y escanéalo con la cámara del celular.",
+    "Se abrirá el cupón de ese día con tu regalo.",
+    "Cuando quieras usarlo, muéstrale el cupón a Gabriel."
+  ]
+};
+var DIAS = {
+  2: {titulo:"Una máquina", texto:"Este es tu regalo. Aquí va la descripción del cupón.", foto:"dia1.jpeg"}
+  // 3: {titulo:"...", texto:"...", foto:"dia2.jpeg"},
+};
+// ======================
+var TREE='<svg viewBox="0 0 220 320" role="img" aria-label="Árbol de Navidad"><path d="M110 12 L62 112 Q86 124 110 112 Q134 124 158 112Z" fill="#2e97ae"/><path d="M110 70 L40 190 Q75 204 110 190 Q145 204 180 190Z" fill="#3a7691"/><path d="M110 140 L18 272 Q64 288 110 272 Q156 288 202 272Z" fill="#2e97ae"/><rect x="99" y="272" width="22" height="32" rx="3" fill="#1b4565"/><path d="M110 -2 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f0b45e" transform="translate(0 4)"/><circle cx="92" cy="100" r="6" fill="#f2623f"/><circle cx="130" cy="96" r="5" fill="#fff"/><circle cx="76" cy="164" r="6" fill="#fff"/><circle cx="112" cy="160" r="6" fill="#1b4565"/><circle cx="146" cy="172" r="6" fill="#f2623f"/><circle cx="52" cy="244" r="7" fill="#f2623f"/><circle cx="96" cy="236" r="6" fill="#fff"/><circle cx="140" cy="248" r="7" fill="#1b4565"/><circle cx="176" cy="256" r="6" fill="#fff"/></svg>';
+var app=document.getElementById("app");
+function home(){
+  var d="";for(var i=1;i<=31;i++)d+='<a href="#dia'+i+'"'+(i==1?' class="g"':'')+' aria-label="Día '+i+'">'+i+'</a>';
+  app.innerHTML='<section class="hero">'+TREE+'<div><h1>Feliz Navidad, Ana María</h1><p>Un regalo con una sorpresa por descubrir cada día. Empieza por la guía.</p><a class="btn" href="#dia1">Ver la guía</a></div></section><p class="sec">Tus días</p><div class="days">'+d+'</div>';
+}
+function dia(n){
+  var c;
+  if(n==1){
+    c='<span class="tag">Guía</span><h2>'+GUIA.titulo+'</h2><p>'+GUIA.intro+'</p><ol class="steps">'+GUIA.pasos.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ol>';
+  }else if(DIAS[n]){
+    var x=DIAS[n];
+    c=(x.foto?'<img src="'+x.foto+'" alt="" onerror="this.remove()">':'')+'<span class="tag">Cupón '+(n-1)+'</span><h2>'+x.titulo+'</h2><p>'+x.texto+'</p><div class="stamp">Para canjear con Gabriel.</div>';
+  }else{
+    c='<span class="tag">Cupón '+(n-1)+'</span><h2>Muy pronto</h2><p>Este cupón se está preparando. Vuelve a escanear más adelante.</p>';
+  }
+  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">Día '+(n-1)+'</a>':'<span></span>')+'<a href="#">Inicio</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+'</a>':'<span></span>')+'</div>';
+}
+function route(){
+  var m=/^dia(\d{1,2})$/.exec(location.hash.slice(1));
+  if(m&&+m[1]>=1&&+m[1]<=31)dia(+m[1]);else home();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
