@@ -18,7 +18,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Barlow,sys
 .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 1.3rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.logo i{width:38px;height:38px;border-radius:50%;background:var(--ink);display:block}
+.logo i{width:46px;height:46px;border-radius:50%;background:var(--ink);display:block;overflow:hidden;border:3px solid var(--card)}
+.logo i img{width:100%;height:100%;object-fit:cover;display:block}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:20px}
 nav a:hover{color:var(--accent)}
 h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
@@ -58,7 +59,7 @@ footer{padding:50px 0 40px;text-align:center;color:var(--soft)}
 <body>
 <div id="snow"></div>
 <div class="wrap">
-<header><a class="logo" href="#"><i></i>Ana María</a><nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav></header>
+<header><a class="logo" href="#"><i><img src="perfil.jpeg" alt="Ana María" onerror="this.remove()"></i>Ana María</a><nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav></header>
 <main id="app"></main>
 <footer>Con amor, Gabriel</footer>
 </div>
