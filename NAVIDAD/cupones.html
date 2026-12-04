@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feliz Navidad, Ana María</title>
+<title>Tus cupones, Ana María</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,140 +22,102 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .logo i img{width:100%;height:100%;object-fit:cover;display:block}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:20px}
 nav a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
-h1{font-size:clamp(3rem,9vw,5.2rem)}
-h2{font-size:clamp(2rem,6vw,2.8rem)}
-.hero{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:10px 0 36px}
-.hero svg{width:min(52%,220px);justify-self:center}
-.hero p{max-width:34ch;margin:16px 0 0;color:var(--soft)}
-@media(min-width:760px){.hero{grid-template-columns:1fr 1.1fr;gap:40px}.hero svg{width:min(100%,300px)}}
-.count{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;background:var(--card);font-weight:600}
-.btn{display:inline-block;margin:24px 0 0;padding:13px 26px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.03em;text-decoration:none}
-.btn:hover{background:var(--accent);color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:18px 0 12px}
-.days a{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:12px;color:var(--ink);text-decoration:none;font:700 1.5rem "Barlow Condensed",sans-serif}
-.days a.g{background:var(--accent);color:#fff}
-.days a.m{background:var(--teal);color:#fff}
-.days a.s{background:var(--gold);color:#1b4565}
-.days a.l{opacity:.55}
-.leg{color:var(--soft);font-size:.95rem;margin:0 0 56px;max-width:60ch}
-.sec{font:700 1.5rem "Barlow Condensed",sans-serif;margin:34px 0 0}
-.card{background:var(--card);border-radius:22px;padding:30px 24px;max-width:640px;margin:10px auto 0}
-.card img.ph{width:100%;border-radius:14px;display:block;margin:0 0 22px}
-.tag{display:inline-block;background:var(--accent);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:3px 12px;border-radius:4px;margin-bottom:14px}
-.card p{margin:14px 0 0}
-.steps{padding-left:22px;margin:16px 0 0}.steps li{margin:10px 0}
-.gift{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line);text-align:center}
-.gift h3{font:700 1.6rem "Barlow Condensed",sans-serif;margin:8px 0 0;text-transform:uppercase}
-.gift p{color:var(--soft)}
-.gift.on{text-align:left}.gift.on p{color:var(--ink)}
-.lock{text-align:center;padding:12px 0}
-.pn{display:flex;justify-content:space-between;max-width:640px;margin:20px auto 0}
-.pn a{color:var(--ink);font-weight:600;text-decoration:none}
-footer{padding:50px 0 40px;text-align:center;color:var(--soft)}
+h1{font-size:clamp(2.8rem,8vw,4.6rem)}
+h2{font-size:clamp(1.8rem,5vw,2.4rem)}
+.intro{padding:6px 0 26px}
+.intro p{margin:14px 0 0;color:var(--soft);max-width:44ch}
+.count{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding:10px 0 60px}
+.door{border:0;padding:6px;background:var(--ink);border-radius:18px;cursor:pointer;font:inherit}
+.stage{display:block;position:relative;aspect-ratio:5/2;perspective:900px}
+.in,.panel{position:absolute;inset:0;border-radius:12px}
+.in{background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:.95rem}
+.in img{width:100%;height:100%;object-fit:contain;display:block}
+.in.noimg::after{content:"Cupón muy pronto";padding:0 14px}
+.panel{background:var(--c);transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.2,1);display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.panel::before{content:"";position:absolute;inset:10px;border:3px solid rgba(255,255,255,.28);border-radius:8px}
+.panel b{position:relative;font:700 3.4rem "Barlow Condensed",sans-serif;color:#fff;line-height:1}
+.panel i{position:absolute;right:7%;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--gold)}
+.door.open .panel{transform:rotateY(-112deg)}
+.door.lock .panel{filter:saturate(.55) brightness(.92)}
+.door.lock .panel::after{content:"";position:absolute;left:7%;top:50%;width:20px;height:16px;margin-top:-2px;border-radius:3px;background:rgba(255,255,255,.85)}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:5;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(94vw,620px);padding:22px;text-align:center}
+dialog::backdrop{background:rgba(10,30,45,.62)}
+dialog img{width:100%;border-radius:10px;display:block;margin:16px 0 0}
+dialog p{color:var(--soft);margin:14px 0 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font:700 1.1rem "Barlow Condensed",sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+footer{padding:20px 0 40px;text-align:center;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}.door.shake{animation:none}}
 </style>
 </head>
 <body>
 <div id="snow"></div>
 <div class="wrap">
-<header><a class="logo" href="#"><i><img src="perfil.jpeg" alt="Ana María" onerror="this.remove()"></i>Ana María</a><nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav></header>
-<main id="app"></main>
+<header><a class="logo" href="index.html"><i><img src="perfil.jpeg" alt="Ana María" onerror="this.remove()"></i>Ana María</a><nav><a href="index.html">Inicio</a><a href="index.html#dia1">Guía</a></nav></header>
+<main>
+<section class="intro"><h1>Tus cupones</h1><p>Toca una puerta para abrirla y descubre tu cupón. Cada una se abre en su día de diciembre.</p><span class="count" id="count"></span></section>
+<div class="doors" id="doors"></div>
+</main>
 <footer>Con amor, Gabriel</footer>
 </div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><h2 id="dt"></h2><img id="di" alt=""><p id="dn" hidden>El cupón de este día se está preparando.</p><div class="row"><a class="btn" id="dl" href="#">Ver el día</a><button class="btn alt" id="dx" type="button">Cerrar</button></div></dialog>
 <script>
 // =================== EDITA AQUÍ ===================
-var ANO = 2026;        // año del calendario
-var DIA_REGALOS = 24;  // desde este día de diciembre se revelan todos los regalos
-
-// Día 1: la guía (siempre visible)
-var GUIA = {
-  titulo: "Cómo funciona",
-  intro: "Ana María, este regalo lo preparé para ti con mucho cariño. Tiene una máquina, una pista cada día y una sorpresa final.",
-  pasos: [
-    "En el día 2 está tu primer regalo: una máquina que entrega tickets.",
-    "Cada ticket trae un código QR. Escanéalo con la cámara del celular y se abre el día que le corresponde.",
-    "Desde el 3 de diciembre se desbloquea una pista nueva cada día. No se pueden ver antes de su fecha.",
-    "Las pistas te acercan poco a poco a tus regalos, que se revelan el 24 de diciembre.",
-    "Después del 24 quedan unos días más con algún detalle extra."
-  ]
-};
-
-// Día 2: la máquina (siempre visible)
-var MAQUINA = {
-  titulo: "Tu primera sorpresa: una máquina",
-  texto: "Esta máquina entrega unos tickets. Cada ticket tiene un código QR que abre un día de este calendario.",
-  foto: "dia1.jpeg"
-};
-
-// Días 3 a 31: pista (se abre en su fecha) y regalo (se abre el DIA_REGALOS).
-// Foto del regalo: por defecto diaN.jpeg en esta carpeta (solo se ve desde el DIA_REGALOS); para otra, agrega regaloFoto:"nombre.jpeg"
-// Foto de la pista (opcional): foto:"nombre.jpeg". Se puede usar <br> para saltos de línea.
-var DIAS = {
- 3:{
-  pista:"Dentro de tu máquina lo escondí,<br>y es un regalo para ti.<br>En tus manos está la puerta: ¡a buscar!<br>Con mucha calma la vas a encontrar.",
-  regalo:"Una squishy de Nutella con kiwi, para apretarla cada vez que quieras sonreír."},
- 4:{
-  pista:"Hoy la máquina guarda algo más,<br>algo que nunca olvidarás.<br>En tus manos está la puerta, mira bien,<br>ábrela despacio y lo verás también.",
-  regalo:"Una carta mía, escrita para ti con todo mi cariño."},  5:{pista:"",regalo:""},  6:{pista:"",regalo:""},
- 7:{pista:"",regalo:""},  8:{pista:"",regalo:""},  9:{pista:"",regalo:""}, 10:{pista:"",regalo:""},
-11:{pista:"",regalo:""}, 12:{pista:"",regalo:""}, 13:{pista:"",regalo:""}, 14:{pista:"",regalo:""},
-15:{pista:"",regalo:""}, 16:{pista:"",regalo:""}, 17:{pista:"",regalo:""}, 18:{pista:"",regalo:""},
-19:{pista:"",regalo:""}, 20:{pista:"",regalo:""}, 21:{pista:"",regalo:""}, 22:{pista:"",regalo:""},
-23:{pista:"",regalo:""}, 24:{pista:"",regalo:""}, 25:{pista:"",regalo:""}, 26:{pista:"",regalo:""},
-27:{pista:"",regalo:""}, 28:{pista:"",regalo:""}, 29:{pista:"",regalo:""}, 30:{pista:"",regalo:""},
-31:{pista:"",regalo:""}
-};
+var ANO = 2026;     // año del calendario
+var LOCK = true;    // true: cada puerta se abre en su fecha de diciembre (las puertas 1 y 2 siempre están abiertas)
+// El cupón de la puerta N es el archivo PREFIJO + N (con 2 dígitos) + EXT, en esta misma carpeta.
+// Ejemplo: ticket-dia01.png, ticket-dia02.png ... ticket-dia31.png
+var PREFIJO = "ticket-dia", EXT = ".png";
+var TITULOS = {1:"La guía", 2:"Tu máquina"};   // opcional: título al ver el cupón en grande (por defecto "Día N")
 // ===================================================
-
-var TREE='<svg viewBox="0 0 220 320" role="img" aria-label="Árbol de Navidad"><path d="M110 12 L62 112 Q86 124 110 112 Q134 124 158 112Z" fill="#2e97ae"/><path d="M110 70 L40 190 Q75 204 110 190 Q145 204 180 190Z" fill="#3a7691"/><path d="M110 140 L18 272 Q64 288 110 272 Q156 288 202 272Z" fill="#2e97ae"/><rect x="99" y="272" width="22" height="32" rx="3" fill="#1b4565"/><path d="M110 2 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f0b45e"/><circle cx="92" cy="100" r="6" fill="#f2623f"/><circle cx="130" cy="96" r="5" fill="#fff"/><circle cx="76" cy="164" r="6" fill="#fff"/><circle cx="112" cy="160" r="6" fill="#1b4565"/><circle cx="146" cy="172" r="6" fill="#f2623f"/><circle cx="52" cy="244" r="7" fill="#f2623f"/><circle cx="96" cy="236" r="6" fill="#fff"/><circle cx="140" cy="248" r="7" fill="#1b4565"/><circle cx="176" cy="256" r="6" fill="#fff"/></svg>';
-var BOX='<svg viewBox="0 0 120 120" width="92" aria-hidden="true"><rect x="18" y="52" width="84" height="58" rx="6" fill="#f2623f"/><rect x="12" y="38" width="96" height="20" rx="6" fill="#ff7a58"/><rect x="54" y="38" width="12" height="72" fill="#f0b45e"/><path d="M60 38C38 38 32 14 47 14C58 14 60 30 60 38C60 30 62 14 73 14C88 14 82 38 60 38Z" fill="none" stroke="#f0b45e" stroke-width="7" stroke-linejoin="round"/></svg>';
-var app=document.getElementById("app"), HOY=new Date();
+var COL=["#f2623f","#2e97ae","#d9822b","#3a7691"];
+var doors=document.getElementById("doors"),toast=document.getElementById("toast"),dlg=document.getElementById("dlg"),tt;
 function fecha(n){return new Date(ANO,11,n)}
-function faltan(n){var k=Math.ceil((fecha(n)-HOY)/864e5);return k<=1?"Falta 1 día":"Faltan "+k+" días"}
-function abierto(n,pv){return pv||n<=2||HOY>=fecha(n)}
-function regaloListo(pv){return pv||HOY>=fecha(DIA_REGALOS)}
-function foto(src,cls){return src?'<img class="'+cls+'" src="'+src+'" alt="" onerror="this.remove()">':''}
-
-function home(){
-  var d="";
-  for(var i=1;i<=31;i++){
-    var c=i==1?"g":i==2?"m":i==DIA_REGALOS?"s":"";
-    if(!abierto(i))c+=" l";
-    d+='<a href="#dia'+i+'" class="'+c+'" aria-label="Día '+i+'">'+i+'</a>';
+function falta(n){var k=Math.ceil((fecha(n)-new Date())/864e5);return k<=1?"Falta 1 día":"Faltan "+k+" días"}
+function abierta(n){return !LOCK||n<=2||location.hash=="#prueba"||new Date()>=fecha(n)}
+function archivo(n){return PREFIJO+("0"+n).slice(-2)+EXT}
+function msg(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2800)}
+function render(){
+  var h="",ab=0;
+  for(var n=1;n<=31;n++){
+    var ok=abierta(n);if(ok)ab++;
+    h+='<button class="door'+(ok?'':' lock')+'" data-n="'+n+'" aria-label="Puerta '+n+(ok?'':', cerrada')+'"><span class="stage"><span class="in">'+(ok?'<img src="'+archivo(n)+'" alt="Cupón del día '+n+'" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">':'')+'</span><span class="panel" style="--c:'+COL[n%4]+'"><b>'+n+'</b><i></i></span></span></button>';
   }
-  var cuenta=regaloListo()?"Tus regalos ya están listos":faltan(DIA_REGALOS)+" para tus regalos";
-  app.innerHTML='<section class="hero">'+TREE+'<div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section><p class="sec">Tus días</p><div class="days">'+d+'</div><p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, una pista cada día. Los regalos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
+  doors.innerHTML=h;
+  document.getElementById("count").textContent=ab+" de 31 puertas abiertas";
 }
-
-function dia(n,pv){
-  var c="";
-  if(n==1){
-    c='<span class="tag">Guía</span><h2>'+GUIA.titulo+'</h2><p>'+GUIA.intro+'</p><ol class="steps">'+GUIA.pasos.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ol>';
-  }else if(n==2){
-    c=foto(MAQUINA.foto,"ph")+'<span class="tag">Día 2</span><h2>'+MAQUINA.titulo+'</h2><p>'+MAQUINA.texto+'</p>';
-  }else if(!abierto(n,pv)){
-    c='<div class="lock">'+BOX+'<h2>Todavía no es el día</h2><p>Esta pista se abre el '+n+' de diciembre. '+faltan(n)+'.</p></div>';
-  }else{
-    var x=DIAS[n]||{};
-    c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p>'+(x.pista||"La pista de este día se está preparando.")+'</p>';
-    if(regaloListo(pv)){
-      c+='<div class="gift on"><h3>Tu regalo</h3>'+foto(x.regaloFoto===undefined?"dia"+n+".jpeg":x.regaloFoto,"ph")+'<p>'+(x.regalo||"Tu regalo se está preparando.")+'</p></div>';
-    }else{
-      c+='<div class="gift">'+BOX+'<h3>Tu regalo</h3><p>Se revela el '+DIA_REGALOS+' de diciembre. '+faltan(DIA_REGALOS)+'.</p></div>';
-    }
-  }
-  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">Día '+(n-1)+'</a>':'<span></span>')+'<a href="#">Inicio</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+'</a>':'<span></span>')+'</div>';
+function ver(n){
+  var im=document.getElementById("di"),nt=document.getElementById("dn");
+  document.getElementById("dt").textContent=TITULOS[n]||"Día "+n;
+  nt.hidden=true;im.hidden=false;
+  im.onerror=function(){im.hidden=true;nt.hidden=false};
+  im.src=archivo(n);
+  document.getElementById("dl").href="index.html#dia"+n;
+  dlg.showModal();
 }
-
-function route(){
-  HOY=new Date();
-  var m=/^dia(\d{1,2})(-prueba)?$/.exec(location.hash.slice(1));
-  if(m&&+m[1]>=1&&+m[1]<=31)dia(+m[1],!!m[2]);else home();
-  window.scrollTo(0,0);
-}
-window.addEventListener("hashchange",route);route();
-
+doors.addEventListener("click",function(e){
+  var b=e.target.closest(".door");if(!b)return;
+  var n=+b.dataset.n;
+  if(b.classList.contains("lock")){
+    b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    msg("Esta puerta se abre el "+n+" de diciembre. "+falta(n)+".");
+  }else if(!b.classList.contains("open")){
+    b.classList.add("open");
+  }else ver(n);
+});
+document.getElementById("dx").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+window.addEventListener("hashchange",render);
+render();
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
   var s=document.getElementById("snow");
   for(var k=0;k<24;k++){var e=document.createElement("i"),z=3+Math.random()*4;
