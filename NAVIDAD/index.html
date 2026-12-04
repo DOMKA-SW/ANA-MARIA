@@ -71,12 +71,12 @@ var DIA_REGALOS = 24;  // desde este día de diciembre se revelan todos los rega
 // Día 1: la guía (siempre visible)
 var GUIA = {
   titulo: "Cómo funciona",
-  intro: "Ana María, este regalo lo preparé para ti con mucho cariño. Tiene una máquina, una pista cada día y una sorpresa final.",
+  intro: "Ana María, este regalo lo preparé para ti con mucho cariño. Tiene una máquina, pistas, regalos y una sorpresa final.",
   pasos: [
     "En el día 2 está tu primer regalo: una máquina que entrega tickets.",
     "Cada ticket trae un código QR. Escanéalo con la cámara del celular y se abre el día que le corresponde.",
-    "Desde el 3 de diciembre se desbloquea una pista nueva cada día. No se pueden ver antes de su fecha.",
-    "Las pistas te acercan poco a poco a tus regalos, que se revelan el 24 de diciembre.",
+    "Desde el 3 de diciembre se abre un día nuevo cada día. No se pueden ver antes de su fecha.",
+    "Algunos días traen pistas y otros traen regalos. Las pistas te acercan a los regalos que siguen escondidos, y esos se revelan el 24 de diciembre.",
     "Después del 24 quedan unos días más con algún detalle extra."
   ]
 };
@@ -91,11 +91,12 @@ var MAQUINA = {
 // Días 3 a 31: pista (se abre en su fecha) y regalo (se abre el DIA_REGALOS).
 // Foto del regalo: por defecto diaN.jpeg en esta carpeta (solo se ve desde el DIA_REGALOS); para otra, agrega regaloFoto:"nombre.jpeg"
 // Foto de la pista (opcional): foto:"nombre.jpeg". Se puede usar <br> para saltos de línea.
+// Para mostrar el regalo desde el mismo día (sin esperar al DIA_REGALOS), agrega ya:true en ese día.
 var DIAS = {
- 3:{
+ 3:{ ya:true,
   pista:"Dentro de tu máquina lo escondí,<br>y es un regalo para ti.<br>En tus manos está la puerta: ¡a buscar!<br>Con mucha calma la vas a encontrar.",
   regalo:"Una squishy de Nutella con kiwi, para apretarla cada vez que quieras sonreír."},
- 4:{
+ 4:{ ya:true,
   pista:"Hoy la máquina guarda algo más,<br>algo que nunca olvidarás.<br>En tus manos está la puerta, mira bien,<br>ábrela despacio y lo verás también.",
   regalo:"Una carta mía, escrita para ti con todo mi cariño."},  5:{pista:"",regalo:""},  6:{pista:"",regalo:""},
  7:{pista:"",regalo:""},  8:{pista:"",regalo:""},  9:{pista:"",regalo:""}, 10:{pista:"",regalo:""},
@@ -114,7 +115,7 @@ var app=document.getElementById("app"), HOY=new Date();
 function fecha(n){return new Date(ANO,11,n)}
 function faltan(n){var k=Math.ceil((fecha(n)-HOY)/864e5);return k<=1?"Falta 1 día":"Faltan "+k+" días"}
 function abierto(n,pv){return pv||n<=2||HOY>=fecha(n)}
-function regaloListo(pv){return pv||HOY>=fecha(DIA_REGALOS)}
+function regaloListo(pv,x){return pv||(x&&x.ya)||HOY>=fecha(DIA_REGALOS)}
 function foto(src,cls){return src?'<img class="'+cls+'" src="'+src+'" alt="" onerror="this.remove()">':''}
 
 function home(){
@@ -125,7 +126,7 @@ function home(){
     d+='<a href="#dia'+i+'" class="'+c+'" aria-label="Día '+i+'">'+i+'</a>';
   }
   var cuenta=regaloListo()?"Tus regalos ya están listos":faltan(DIA_REGALOS)+" para tus regalos";
-  app.innerHTML='<section class="hero">'+TREE+'<div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section><p class="sec">Tus días</p><div class="days">'+d+'</div><p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, una pista cada día. Los regalos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
+  app.innerHTML='<section class="hero">'+TREE+'<div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section><p class="sec">Tus días</p><div class="days">'+d+'</div><p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, cada día trae una pista o un regalo. Los regalos que siguen escondidos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
 }
 
 function dia(n,pv){
@@ -139,7 +140,7 @@ function dia(n,pv){
   }else{
     var x=DIAS[n]||{};
     c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p>'+(x.pista||"La pista de este día se está preparando.")+'</p>';
-    if(regaloListo(pv)){
+    if(regaloListo(pv,x)){
       c+='<div class="gift on"><h3>Tu regalo</h3>'+foto(x.regaloFoto===undefined?"dia"+n+".jpeg":x.regaloFoto,"ph")+'<p>'+(x.regalo||"Tu regalo se está preparando.")+'</p></div>';
     }else{
       c+='<div class="gift">'+BOX+'<h3>Tu regalo</h3><p>Se revela el '+DIA_REGALOS+' de diciembre. '+faltan(DIA_REGALOS)+'.</p></div>';
