@@ -89,10 +89,15 @@ var MAQUINA = {
 };
 
 // Días 3 a 31: pista (se abre en su fecha) y regalo (se abre el DIA_REGALOS).
-// Foto: por defecto dia(N-1).jpeg en esta carpeta; para otra, agrega foto:"nombre.jpeg"
-// Foto del regalo (opcional): regaloFoto:"nombre.jpeg". Se puede usar <br> para saltos de línea.
+// Foto del regalo: por defecto diaN.jpeg en esta carpeta (solo se ve desde el DIA_REGALOS); para otra, agrega regaloFoto:"nombre.jpeg"
+// Foto de la pista (opcional): foto:"nombre.jpeg". Se puede usar <br> para saltos de línea.
 var DIAS = {
- 3:{pista:"",regalo:""},  4:{pista:"",regalo:""},  5:{pista:"",regalo:""},  6:{pista:"",regalo:""},
+ 3:{
+  pista:"Dentro de tu máquina lo escondí,<br>y es un regalo para ti.<br>En tus manos está la puerta: ¡a buscar!<br>Con mucha calma la vas a encontrar.",
+  regalo:"Una squishy de Nutella con kiwi, para apretarla cada vez que quieras sonreír."},
+ 4:{
+  pista:"Hoy la máquina guarda algo más,<br>algo que nunca olvidarás.<br>En tus manos está la puerta, mira bien,<br>ábrela despacio y lo verás también.",
+  regalo:"Una carta mía, escrita para ti con todo mi cariño."},  5:{pista:"",regalo:""},  6:{pista:"",regalo:""},
  7:{pista:"",regalo:""},  8:{pista:"",regalo:""},  9:{pista:"",regalo:""}, 10:{pista:"",regalo:""},
 11:{pista:"",regalo:""}, 12:{pista:"",regalo:""}, 13:{pista:"",regalo:""}, 14:{pista:"",regalo:""},
 15:{pista:"",regalo:""}, 16:{pista:"",regalo:""}, 17:{pista:"",regalo:""}, 18:{pista:"",regalo:""},
@@ -133,9 +138,9 @@ function dia(n,pv){
     c='<div class="lock">'+BOX+'<h2>Todavía no es el día</h2><p>Esta pista se abre el '+n+' de diciembre. '+faltan(n)+'.</p></div>';
   }else{
     var x=DIAS[n]||{};
-    c=foto(x.foto||"dia"+(n-1)+".jpeg","ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p>'+(x.pista||"La pista de este día se está preparando.")+'</p>';
+    c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p>'+(x.pista||"La pista de este día se está preparando.")+'</p>';
     if(regaloListo(pv)){
-      c+='<div class="gift on"><h3>Tu regalo</h3>'+foto(x.regaloFoto,"ph")+'<p>'+(x.regalo||"Tu regalo se está preparando.")+'</p></div>';
+      c+='<div class="gift on"><h3>Tu regalo</h3>'+foto(x.regaloFoto===undefined?"dia"+n+".jpeg":x.regaloFoto,"ph")+'<p>'+(x.regalo||"Tu regalo se está preparando.")+'</p></div>';
     }else{
       c+='<div class="gift">'+BOX+'<h3>Tu regalo</h3><p>Se revela el '+DIA_REGALOS+' de diciembre. '+faltan(DIA_REGALOS)+'.</p></div>';
     }
