@@ -11,62 +11,73 @@
 <style>
 :root{--bg1:#1f7a4d;--bg2:#0e4a2c;--card:#fff8ec;--tint:#fbe6dc;--ink:#3a1c18;--soft:#7a4a40;--red:#c8102e;--green:#1f7a4d;--pine:#1f7a4d;--pine2:#2f9e63;--gold:#f4c25b;--on:#fff6e5;--onsoft:rgba(255,246,229,.84);--line:#e3c2b0;--snow:#f3f7f2;--edge:#fff;--lockfill:#e4ebe5;--lockline:#c3cfc6;--shadow:rgba(10,30,18,.5);color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg1:#124d33;--bg2:#06241a;--card:#1e3a2e;--tint:#2b4b3b;--ink:#fdf1de;--soft:#c9d8cc;--red:#e0364c;--green:#2a8f5c;--pine:#2f9e63;--pine2:#47b97b;--line:#3b6350;--snow:#183428;--edge:#2a5a45;--lockfill:#2a4a3c;--lockline:#3f6652;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;color:var(--on);font:400 18px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh;background:radial-gradient(700px 420px at 85% 0,rgba(255,214,130,.22),transparent 60%),radial-gradient(600px 460px at 0 40%,rgba(200,16,46,.2),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--on);font:400 17px/1.55 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100vh;background:radial-gradient(700px 420px at 85% 0,rgba(255,214,130,.22),transparent 60%),radial-gradient(600px 460px at 0 40%,rgba(200,16,46,.2),transparent 62%),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed}
+button{font-family:inherit}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.6;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,108vh)}}
-.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 16px}
+@media(min-width:700px){.wrap{padding:0 24px}}
 .card,.pc,.mapw{color:var(--ink)}
 
 /* encabezado */
-header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;color:var(--on);background:none;border:0;padding:0;cursor:pointer;font:700 1.35rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.av{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--red));color:#fff;border:3px solid var(--card);box-shadow:0 6px 16px -6px var(--shadow);font:700 1.1rem "Barlow Condensed",sans-serif}
+.av{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--red));color:#fff;border:3px solid var(--card);box-shadow:0 6px 16px -6px var(--shadow);font:700 1.1rem "Barlow Condensed",sans-serif}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .av::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
-nav a{color:var(--on);text-decoration:none;font-weight:600;margin-left:20px}
+nav a{color:var(--on);text-decoration:none;font-weight:600;margin-left:18px}
 nav a:hover{color:var(--gold)}
 h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
-h1{font-size:clamp(3rem,9vw,5.2rem)}
-h2{font-size:clamp(2rem,6vw,2.8rem)}
+h2{font-size:clamp(1.9rem,6vw,2.6rem)}
 
 /* portada */
-.hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;padding:10px 0 20px}
-.treeBox{position:relative;justify-self:center;width:min(60%,250px)}
-.treeBox::before{content:"";position:absolute;inset:6% -18% -2%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,229,.95) 0,rgba(255,246,229,0) 68%)}
-.treeBox svg{position:relative;width:100%;filter:drop-shadow(0 18px 16px rgba(0,0,0,.28))}
-.st{position:absolute;color:var(--gold);font-size:1.4rem;line-height:1}
-.st.a{top:4%;left:-6%}.st.b{top:20%;right:-8%;font-size:1rem}.st.c{bottom:14%;left:-12%;font-size:1.1rem}
-.hero p{max-width:34ch;margin:16px 0 0;color:var(--onsoft);font-size:1.12rem}
-.count{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 8px 18px -10px var(--shadow)}
-.btn{display:inline-block;margin:24px 0 0;padding:14px 28px;border-radius:999px;background:var(--red);color:#fff;font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 12px 22px -12px var(--shadow);transition:transform .2s,background .2s}
+.hero{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:4px 0 0}
+.treeBox{position:relative;width:104px}
+.treeBox::before{content:"";position:absolute;inset:6% -22% -2%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,229,.95) 0,rgba(255,246,229,0) 68%)}
+.treeBox svg{position:relative;width:100%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.28))}
+.st{position:absolute;color:var(--gold);font-size:1.1rem;line-height:1}
+.st.a{top:2%;left:-8%}.st.b{top:20%;right:-12%;font-size:.8rem}.st.c{bottom:14%;left:-14%;font-size:.9rem}
+.hero h1{font-size:clamp(2.1rem,9vw,3.1rem)}
+.hero p{margin:8px 0 0;color:var(--onsoft);font-size:1rem;max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+.count{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;font-size:.95rem;box-shadow:0 8px 18px -10px var(--shadow)}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--red);color:#fff;font:700 1.12rem "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 12px 22px -12px var(--shadow);transition:transform .2s,background .2s}
 .btn:hover{background:var(--gold);color:#3a1c18;transform:translateY(-2px)}
+.btn.alt{background:rgba(255,246,229,.14);border:2px solid var(--on);color:var(--on);padding:10px 20px;box-shadow:none}
+.btn.alt:hover{background:var(--on);color:#3a1c18}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:760px){.hero{grid-template-columns:1fr 1.1fr;gap:40px}.treeBox{width:min(100%,310px)}}
+@media(min-width:760px){.hero{grid-template-columns:260px 1fr;gap:40px;padding:10px 0 0}.treeBox{width:260px}.hero h1{font-size:clamp(3rem,6vw,4.8rem)}.hero p{font-size:1.15rem}.st{font-size:1.4rem}}
 
 /* velitas */
-.velas{display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:8px 0 0}
-.velat{text-align:center;color:var(--onsoft);font:600 1.45rem Caveat,"Segoe Script",cursive;margin:4px 0 0}
+.velas{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:18px 0 0}
+.velas svg{width:28px;height:auto}
+.velat{text-align:center;color:var(--onsoft);font:600 1.35rem Caveat,"Segoe Script",cursive;margin:2px 0 0}
 .fl,.gl{transform-box:fill-box;transform-origin:50% 100%}
 .gl{transform-origin:50% 50%}
 
 /* camino */
-.sec{font:700 1.7rem "Barlow Condensed",sans-serif;margin:34px 0 0;letter-spacing:.03em}
-.prog{height:12px;border-radius:999px;background:var(--card);margin:12px 0 0;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 0}
+.sec{font:700 1.7rem "Barlow Condensed",sans-serif;margin:0;letter-spacing:.03em}
+.progt{color:var(--onsoft);font-size:.95rem;margin:0}
+.prog{height:12px;border-radius:999px;background:var(--card);margin:8px 0 0;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
 .prog b{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(45deg,var(--red) 0 8px,#fff 8px 16px)}
-.progt{color:var(--onsoft);font-size:.95rem;margin:6px 0 0}
-.mini{margin:10px 0 0;padding:7px 18px;border-radius:999px;border:0;background:var(--gold);color:#3a1c18;font:700 1.05rem "Barlow Condensed",sans-serif;letter-spacing:.04em;cursor:pointer}
-.mapw{position:relative;max-width:480px;margin:18px auto 0;background:var(--snow);border-radius:30px;padding:18px 6px 6px;overflow:hidden;box-shadow:0 30px 40px -26px var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.9rem;color:var(--onsoft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.d{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.d.r{background:var(--red)}.d.v{background:var(--green)}.d.g{background:var(--gold)}
+.mapw{position:relative;max-width:780px;margin:14px auto 0;background:var(--snow);border-radius:28px;padding:16px 4px 4px;overflow:hidden;box-shadow:0 30px 40px -26px var(--shadow)}
 .mapw::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(45deg,var(--red) 0 10px,#fff 10px 20px)}
 .mapw svg{display:block;width:100%;height:auto}
 .tp1{fill:var(--pine)}.tp2{fill:var(--pine2)}
-.edge{fill:none;stroke:var(--edge);stroke-width:44;stroke-linecap:round}
-.rr{fill:none;stroke-width:34;stroke-linecap:round}
+.edge{fill:none;stroke:var(--edge);stroke-width:42;stroke-linecap:round}
+.rr{fill:none;stroke-width:32;stroke-linecap:round}
 .rr.r{stroke:var(--red)}.rr.v{stroke:var(--green)}
 .dsh{fill:none;stroke:#fff1d6;stroke-width:2.5;stroke-dasharray:7 9;stroke-linecap:round;opacity:.85}
 .nd{cursor:pointer}
+.nd .hit{fill:transparent}
 .nd .c{fill:var(--card);stroke:#fff;stroke-width:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transition:transform .18s;transform-box:fill-box;transform-origin:center}
 .nd:hover .c{transform:scale(1.1)}
 .nd .t{font:700 23px "Barlow Condensed",sans-serif;fill:var(--red);text-anchor:middle;pointer-events:none}
@@ -74,34 +85,61 @@ h2{font-size:clamp(2rem,6vw,2.8rem)}
 .nd.m .c{fill:var(--green)}.nd.m .t{fill:#fff}
 .nd.s .c{fill:var(--gold)}.nd.s .t{fill:#3a1c18}
 .nd.l .c{fill:var(--lockfill);stroke:var(--lockline)}.nd.l .t{fill:var(--soft);opacity:.75}
-.nd .ring{fill:none;stroke:var(--gold);stroke-width:3.5;transform-box:fill-box;transform-origin:center}
+.nd .ring{fill:none;stroke:var(--gold);stroke-width:3.5;transform-box:fill-box;transform-origin:center;pointer-events:none}
 .nd .lk{font-size:12px;pointer-events:none}
-.lb{font:600 14px Barlow,sans-serif;fill:var(--ink)}
-.hoyt{font:600 22px Caveat,cursive;fill:var(--red);text-anchor:middle}
-.fin{font:600 32px Caveat,cursive;fill:var(--red);text-anchor:middle}
-.leg{color:var(--onsoft);font-size:.95rem;margin:18px auto 56px;max-width:60ch;text-align:center}
+.lb{font:600 13px Barlow,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.fin2{text-align:center;font:600 2rem Caveat,cursive;color:var(--on);margin:12px 0 0}
+.leg{color:var(--onsoft);font-size:.92rem;margin:4px auto 48px;text-align:center}
 
 /* tarjeta del día */
-.card{position:relative;background:var(--card);border-radius:28px;padding:36px 26px 30px;max-width:640px;margin:14px auto 0;box-shadow:0 30px 40px -28px var(--shadow);overflow:hidden}
+.card{position:relative;background:var(--card);border-radius:28px;padding:32px 22px 26px;max-width:640px;margin:8px auto 0;box-shadow:0 30px 40px -28px var(--shadow);overflow:hidden}
+@media(min-width:700px){.card{padding:36px 30px 30px}}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(45deg,var(--red) 0 10px,#fff 10px 20px)}
 .card img.ph{width:100%;border-radius:18px;display:block;margin:0 0 22px;box-shadow:0 14px 24px -16px var(--shadow)}
-.tag{display:inline-block;background:var(--red);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:4px 14px;border-radius:999px;margin-bottom:12px}
 .card p{margin:14px 0 0}
-.pista{position:relative;font:600 1.75rem/1.4 Caveat,"Segoe Script",cursive;padding:6px 6px 0 34px;margin-top:16px}
+.pista{position:relative;font:600 clamp(1.55rem,5.4vw,1.8rem)/1.4 Caveat,"Segoe Script",cursive;padding:6px 6px 0 32px;margin-top:14px}
 .pista::before{content:"“";position:absolute;left:0;top:-10px;font:700 4rem/1 "Barlow Condensed",serif;color:var(--red)}
 .steps{padding-left:22px;margin:16px 0 0}.steps li{margin:10px 0}
-.gift{margin-top:28px;padding-top:24px;border-top:2px dashed var(--line);text-align:center}
+.gift{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line);text-align:center}
 .gift h3{font:700 1.7rem "Barlow Condensed",sans-serif;margin:8px 0 0;text-transform:uppercase;letter-spacing:.02em}
 .gift p{color:var(--soft)}
-.gift.on{text-align:left;background:var(--tint);border:0;border-radius:20px;padding:22px 20px;margin-top:26px}
+.gift.on{text-align:left;background:var(--tint);border:0;border-radius:20px;padding:20px 18px;margin-top:24px}
 .gift.on p{color:var(--ink);margin-top:10px}
 .gift.on img.ph{margin:14px 0 0}
-.lock{text-align:center;padding:12px 0}
-.pn{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:22px auto 0}
-.pn a{color:var(--ink);font-weight:600;text-decoration:none;background:var(--card);padding:8px 18px;border-radius:999px;box-shadow:0 8px 16px -10px var(--shadow)}
-.pn a:hover{color:var(--red)}
-.pn span{min-width:60px}
-footer{padding:50px 0 40px;text-align:center;color:var(--onsoft)}
+.pn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:640px;margin:18px auto 0;padding:7px;border-radius:999px;background:rgba(8,40,26,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.pn a{color:var(--ink);font-weight:600;text-decoration:none;background:var(--card);padding:9px 16px;border-radius:999px;white-space:nowrap}
+.pn a.c{background:var(--red);color:#fff}
+.pn a:hover{color:var(--red)}.pn a.c:hover{color:#fff;background:var(--gold);color:#3a1c18}
+.pn span{min-width:70px}
+footer{padding:36px 0 40px;text-align:center;color:var(--onsoft)}
+
+/* bloqueado + juegos */
+.lockh{display:flex;align-items:center;gap:14px}
+.lockh h2{font-size:clamp(1.7rem,6vw,2.2rem)}
+.lockh p{margin:4px 0 0;color:var(--soft)}
+.gt{font:700 1.3rem "Barlow Condensed",sans-serif;margin:20px 0 0;letter-spacing:.04em;text-transform:uppercase}
+.gtabs{display:flex;gap:8px;margin:10px 0 14px}
+.gtabs button{flex:1;padding:10px 8px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1.05rem "Barlow Condensed",sans-serif;letter-spacing:.04em;cursor:pointer}
+.gtabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.cv{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#0c3324,#1f7a4d);aspect-ratio:360/400;touch-action:none;user-select:none;-webkit-user-select:none}
+.cv canvas{display:block;width:100%;height:100%}
+.gov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgba(8,30,20,.74);color:#fff6e5;padding:16px}
+.gov h3{font:700 1.9rem "Barlow Condensed",sans-serif;margin:0;text-transform:uppercase}
+.game .gov p{margin:0;font-size:.95rem;max-width:30ch}
+.gov button{padding:11px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.05em;cursor:pointer}
+.gov button:hover{background:var(--gold);color:#3a1c18}
+.mem{position:relative}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{aspect-ratio:1;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
+.mi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s}
+.mc.f .mi,.mc.ok .mi{transform:rotateY(180deg)}
+.mi span{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mb{background:repeating-linear-gradient(45deg,var(--red) 0 8px,#e9485f 8px 16px);color:#fff;font-size:1.4rem;box-shadow:0 6px 10px -6px var(--shadow)}
+.mf{background:var(--tint);transform:rotateY(180deg);font-size:clamp(1.6rem,8vw,2.4rem)}
+.mc.ok .mf{background:rgba(42,143,92,.3)}
+@media(prefers-reduced-motion:reduce){.mi{transition:none}}
 
 /* pop up de perfil */
 dialog#perfil{border:0;padding:0;background:transparent;width:min(92vw,420px);max-width:none;max-height:none;overflow:visible;color:var(--ink)}
@@ -148,7 +186,7 @@ dialog#perfil::backdrop{background:rgba(6,28,18,.7);backdrop-filter:blur(5px)}
 <div class="wrap">
 <header>
   <button class="logo" id="abrirPerfil" type="button" aria-haspopup="dialog" aria-label="Ver el perfil de Ana María"><span class="av"><b>AM</b><img src="perfil.jpeg" alt="" onerror="this.remove()"></span><span>Ana María</span></button>
-  <nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav>
+  <nav><a href="#">Camino</a><a href="#dia1">Guía</a></nav>
 </header>
 <main id="app"></main>
 <footer>Con amor, Gabriel ♥</footer>
@@ -186,7 +224,7 @@ var GUIA = {
   pasos: [
     "En el día 2 está tu primer regalo: una máquina que entrega tickets.",
     "Cada ticket trae un código QR. Escanéalo con la cámara del celular y se abre el día que le corresponde.",
-    "Desde el 3 de diciembre se abre un día nuevo cada día. No se pueden ver antes de su fecha.",
+    "Desde el 3 de diciembre se abre un día nuevo cada día. No se pueden ver antes de su fecha, pero mientras esperas puedes jugar.",
     "Algunos días traen pistas y otros traen regalos. Las pistas te acercan a los regalos que siguen escondidos, y esos se revelan el 24 de diciembre.",
     "Después del 24 quedan unos días más con algún detalle extra."
   ]
@@ -244,13 +282,17 @@ var DIAS = {
 var TREE='<svg viewBox="0 0 220 320" role="img" aria-label="Árbol de Navidad"><path d="M110 12 L62 112 Q86 124 110 112 Q134 124 158 112Z" fill="#2f9e63"/><path d="M110 70 L40 190 Q75 204 110 190 Q145 204 180 190Z" fill="#25865a"/><path d="M110 140 L18 272 Q64 288 110 272 Q156 288 202 272Z" fill="#1f7a4d"/><rect x="99" y="272" width="22" height="32" rx="3" fill="#7a4a2d"/><path d="M110 2 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f4c25b"/><circle cx="92" cy="100" r="6" fill="#c8102e"/><circle cx="130" cy="96" r="5" fill="#fff"/><circle cx="76" cy="164" r="6" fill="#f4c25b"/><circle cx="112" cy="160" r="6" fill="#c8102e"/><circle cx="146" cy="172" r="6" fill="#fff"/><circle cx="52" cy="244" r="7" fill="#c8102e"/><circle cx="96" cy="236" r="6" fill="#fff"/><circle cx="140" cy="248" r="7" fill="#f4c25b"/><circle cx="176" cy="256" r="6" fill="#c8102e"/></svg>';
 var BOX='<svg viewBox="0 0 120 120" width="92" aria-hidden="true"><rect x="18" y="52" width="84" height="58" rx="6" fill="#c8102e"/><rect x="12" y="38" width="96" height="20" rx="6" fill="#e23a4e"/><rect x="54" y="38" width="12" height="72" fill="#f4c25b"/><path d="M60 38C38 38 32 14 47 14C58 14 60 30 60 38C60 30 62 14 73 14C88 14 82 38 60 38Z" fill="none" stroke="#f4c25b" stroke-width="7" stroke-linejoin="round"/></svg>';
 
-var app=document.getElementById("app"), HOY=new Date();
+var app=document.getElementById("app"), HOY=new Date(), COLS=0, ultimo=0, limpiar=null;
 function fecha(n){return new Date(ANO,11,n)}
 function faltan(n){var k=Math.ceil((fecha(n)-HOY)/864e5);return k<=1?"Falta 1 día":"Faltan "+k+" días"}
 function abierto(n,pv){return pv||n<=2||HOY>=fecha(n)}
 function regaloListo(pv,x){return pv||(x&&x.ya)||HOY>=fecha(DIA_REGALOS)}
 function foto(src,cls){return src?'<img class="'+cls+'" src="'+src+'" alt="" onerror="this.remove()">':''}
 function rnd(i,k){var v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)}
+function leer(k){try{return +localStorage.getItem("anamaria-"+k)||0}catch(e){return 0}}
+function guardar(k,v){try{localStorage.setItem("anamaria-"+k,v)}catch(e){}}
+function detener(){if(limpiar){limpiar();limpiar=null}}
+function reducido(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
 
 // ---------- dibujos ----------
 function vela(c,h,d){
@@ -270,72 +312,228 @@ function regaloM(x,y,c){
 function casa(x,y){
   return '<g transform="translate('+x+','+y+')"><rect x="-13" y="-8" width="26" height="18" fill="#fff1d6" stroke="#d8c8aa"/><path d="M-17 -8L0 -23L17 -8Z" fill="#c8102e"/><rect x="-8" y="-2" width="6" height="6" fill="#ffcf5a"/><rect x="3" y="0" width="6" height="10" fill="#7a4a2d"/></g>';
 }
+function deco(k,x,y,sc,seed){
+  switch(k%5){
+    case 0:return arbol(x,y,sc,seed%2);
+    case 1:return arbol(x,y,sc,(seed+1)%2);
+    case 2:return regaloM(x,y+4,seed%2?"#c8102e":"#1f7a4d");
+    case 3:return velaMapa(x,y+2,seed%2?"#fff1d6":"#c8102e",.9);
+    default:return casa(x,y+4);
+  }
+}
 
-// ---------- camino ----------
+// ---------- camino (serpentina compacta) ----------
+function colsAhora(){return window.innerWidth>=700?8:6}
 function mapa(hoyN){
-  var STEP=96,PX=64;
-  function X(i){return i%2?90:270}
-  function Y(i){return PX+(i-1)*STEP}
-  var H=Y(31)+96,dec="",edge="",road="",dash="",nodes="";
+  var C=COLS,R=Math.ceil(31/C),W=C*60+20,PX=40,SY=88,Y0=46,H=Y0+(R-1)*SY+62;
+  function pos(i){var k=i-1,r=Math.floor(k/C),p=k%C,c=r%2?C-1-p:p;return {x:PX+c*60,y:Y0+r*SY+(p%2?7:-7),r:r,p:p}}
+  var dec="",edge="",road="",dash="",nodes="";
   for(var i=1;i<=31;i++){
-    var x=X(i),y=Y(i),ox=i%2?285:75;
-    dec+=arbol(ox+(rnd(i,1)-.5)*50,y-14+(rnd(i,2)-.5)*24,.85+rnd(i,3)*.35,i%2);
-    dec+=arbol(ox+(rnd(i,4)-.5)*50,y+34+rnd(i,5)*14,.65+rnd(i,6)*.3,(i+1)%2);
-    var k=i%5,yy=y+58;
-    if(k==0)dec+=regaloM(ox,yy,"#c8102e");
-    else if(k==1)dec+=casa(ox,yy);
-    else if(k==2)dec+=velaMapa(ox,yy,"#fff1d6");
-    else if(k==3)dec+=regaloM(ox,yy,"#1f7a4d");
-    else dec+=velaMapa(ox,yy,"#c8102e");
+    var a=pos(i);
+    if(a.p<C-1&&i<31&&rnd(i,9)>.15){
+      var b=pos(i+1);
+      dec+=deco(Math.floor(rnd(i,3)*5),(a.x+b.x)/2+(rnd(i,4)-.5)*10,Y0+a.r*SY+50,.6+rnd(i,5)*.15,i);
+    }
+  }
+  for(var k=31;k<R*C;k++){
+    var r2=Math.floor(k/C),p2=k%C,c2=r2%2?C-1-p2:p2;
+    dec+=deco(Math.floor(rnd(k,7)*5),PX+c2*60,Y0+r2*SY,1,k);
   }
   for(var j=1;j<31;j++){
-    var x1=X(j),y1=Y(j),x2=X(j+1),y2=Y(j+1);
-    var d="M"+x1+" "+y1+" C"+x1+" "+(y1+60)+" "+x2+" "+(y2-60)+" "+x2+" "+y2;
+    var p1=pos(j),p2b=pos(j+1),d;
+    if(p1.r==p2b.r){var mx=(p1.x+p2b.x)/2;d="M"+p1.x+" "+p1.y+" C"+mx+" "+p1.y+" "+mx+" "+p2b.y+" "+p2b.x+" "+p2b.y}
+    else{var s=p1.r%2?-28:28;d="M"+p1.x+" "+p1.y+" C"+(p1.x+s)+" "+p1.y+" "+(p2b.x+s)+" "+p2b.y+" "+p2b.x+" "+p2b.y}
     edge+='<path class="edge" d="'+d+'"/>';
     road+='<path class="rr '+(abierto(j+1)?"r":"v")+'" d="'+d+'"/>';
     dash+='<path class="dsh" d="'+d+'"/>';
   }
   for(var n=1;n<=31;n++){
-    var nx=X(n),ny=Y(n),ab=abierto(n);
+    var q=pos(n),ab=abierto(n);
     var cl=(n==1?"g":n==2?"m":n==DIA_REGALOS?"s":"")+(ab?"":" l");
-    nodes+='<a href="#dia'+n+'" id="n'+n+'" class="nd '+cl+'" aria-label="Día '+n+'">'+(n==hoyN?'<circle class="ring" cx="'+nx+'" cy="'+ny+'" r="30"/>':'')+'<circle class="c" cx="'+nx+'" cy="'+ny+'" r="24"/><text class="t" x="'+nx+'" y="'+ny+'" dy=".35em">'+n+'</text>'+(ab?'':'<text class="lk" x="'+(nx+13)+'" y="'+(ny+22)+'">🔒</text>')+'</a>';
-    if(n==1)nodes+='<text class="lb" x="'+(nx-32)+'" y="'+(ny+5)+'" text-anchor="end">Guía</text>';
-    if(n==2)nodes+='<text class="lb" x="'+(nx+32)+'" y="'+(ny+5)+'">Máquina</text>';
-    if(n==DIA_REGALOS)nodes+='<text class="lb" x="'+(nx+32)+'" y="'+(ny+5)+'">Regalos</text>';
-    if(n==hoyN){
-      var cx=nx+(n%2?-50:50);
-      nodes+=velaMapa(cx,ny-2,"#fff1d6",1.5)+'<text class="hoyt" x="'+cx+'" y="'+(ny+42)+'">¡Hoy!</text>';
-    }
+    nodes+='<a href="#dia'+n+'" id="n'+n+'" class="nd '+cl+'" aria-label="Día '+n+'">'+(n==hoyN?'<circle class="ring" cx="'+q.x+'" cy="'+q.y+'" r="30"/>':'')+'<circle class="hit" cx="'+q.x+'" cy="'+q.y+'" r="29"/><circle class="c" cx="'+q.x+'" cy="'+q.y+'" r="24"/><text class="t" x="'+q.x+'" y="'+q.y+'" dy=".35em">'+n+'</text>'+(ab?'':'<text class="lk" x="'+(q.x+11)+'" y="'+(q.y+22)+'">🔒</text>')+'</a>';
+    if(n==1)nodes+='<text class="lb" x="'+q.x+'" y="'+(q.y+41)+'">Guía</text>';
+    if(n==2)nodes+='<text class="lb" x="'+q.x+'" y="'+(q.y+41)+'">Máquina</text>';
+    if(n==DIA_REGALOS)nodes+='<text class="lb" x="'+q.x+'" y="'+(q.y+41)+'">Regalos</text>';
+    if(n==hoyN)nodes+=velaMapa(q.x,q.y-38,"#fff1d6",1);
   }
-  return '<svg viewBox="0 0 360 '+H+'" role="group" aria-label="Camino de los 31 días">'+dec+edge+road+dash+nodes+'<text class="fin" x="180" y="'+(H-28)+'">Feliz Navidad ♥</text></svg>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Camino de los 31 días">'+dec+edge+road+dash+nodes+'</svg>';
 }
 
-function home(){
+function home(keep){
+  COLS=colsAhora();
   var ab=0,hoyN=(HOY.getFullYear()==ANO&&HOY.getMonth()==11)?HOY.getDate():0;
+  if(hoyN>31)hoyN=31;
   for(var i=1;i<=31;i++)if(abierto(i))ab++;
   var cuenta=regaloListo()?"Tus regalos ya están listos":faltan(DIA_REGALOS)+" para tus regalos";
   var velas=[["#c8102e",44],["#fff1d6",62],["#2f9e63",50],["#c8102e",70],["#fff1d6",46],["#f4c25b",58],["#2f9e63",42]].map(function(v,k){return vela(v[0],v[1],(k*.37).toFixed(2))}).join("");
-  app.innerHTML='<section class="hero"><div class="treeBox">'+TREE+'<span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span></div><div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día, como una velita que se enciende. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section>'
+  var cta=hoyN?'<a class="btn" href="#dia'+hoyN+'">Abrir el día de hoy</a><a class="btn alt" href="#dia1">Ver la guía</a>':'<a class="btn" href="#dia1">Ver la guía</a>';
+  app.innerHTML='<section class="hero"><div class="treeBox">'+TREE+'<span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span></div><div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día, como una velita que se enciende.</p></div></section>'
+   +'<div class="acts"><span class="count">'+cuenta+'</span>'+cta+'</div>'
    +'<div class="velas" aria-hidden="true">'+velas+'</div><p class="velat">Una velita encendida por cada sorpresa</p>'
-   +'<p class="sec">Tu camino</p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="31" aria-valuenow="'+ab+'"><b style="width:'+Math.round(ab/31*100)+'%"></b></div><p class="progt">Llevas '+ab+' de 31 días abiertos. El camino rojo es lo que ya recorriste y el verde es lo que falta.</p>'
-   +(hoyN?'<button class="mini" id="irHoy" type="button">Ir al día de hoy</button>':'')
-   +'<div class="mapw">'+mapa(hoyN)+'</div>'
-   +'<p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, cada día trae una pista o un regalo. Los regalos que siguen escondidos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
-  var b=document.getElementById("irHoy");
-  if(b)b.onclick=function(){
-    var el=document.getElementById("n"+hoyN);
-    if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
-  };
+   +'<div class="sech"><p class="sec">Tu camino</p><p class="progt">Llevas '+ab+' de 31 días</p></div>'
+   +'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="31" aria-valuenow="'+ab+'"><b style="width:'+Math.round(ab/31*100)+'%"></b></div>'
+   +'<p class="legend"><span><i class="d r"></i>Recorrido</span><span><i class="d v"></i>Por recorrer</span><span><i class="d g"></i>Hoy</span></p>'
+   +'<div class="mapw">'+mapa(hoyN)+'</div><p class="fin2">Feliz Navidad ♥</p>'
+   +'<p class="leg">Los regalos que siguen escondidos se revelan el '+DIA_REGALOS+' de diciembre. Si un día aún está cerrado, ¡puedes jugar mientras esperas!</p>';
+  if(keep)return;
+  var el=ultimo&&document.getElementById("n"+ultimo);
+  if(el){el.scrollIntoView({block:"center"})}else{window.scrollTo(0,0)}
+  ultimo=0;
+}
+
+// ---------- juego 1: atrapa los regalos ----------
+function juegoRegalos(box){
+  var W=360,H=400,TIEMPO=30,CLAVE="regalos";
+  var rec=leer(CLAVE);
+  box.innerHTML='<div class="hud"><span>Puntos <b id="gp">0</b></span><span>Tiempo <b id="gt">'+TIEMPO+'</b></span><span>Récord <b id="gr">'+rec+'</b></span></div><div class="cv"><canvas aria-label="Juego: atrapa los regalos"></canvas><div class="gov"></div></div>';
+  var cv=box.querySelector("canvas"),ctx=cv.getContext("2d"),ov=box.querySelector(".gov");
+  var gp=box.querySelector("#gp"),gt=box.querySelector("#gt"),gr=box.querySelector("#gr");
+  var items=[],pops=[],px=W/2,score=0,t=TIEMPO,elapsed=0,spawn=0,running=false,last=0,raf=0,keyL=false,keyR=false,scale=1;
+  var BUENOS=[["🎁",10],["🎁",10],["⭐",20],["🍬",5],["🔔",15]];
+  var EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+  function ajustar(){
+    var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+    scale=cv.width/W;dibujar();
+  }
+  function mostrar(titulo,texto,btn){
+    ov.innerHTML='<h3>'+titulo+'</h3><p>'+texto+'</p><button type="button">'+btn+'</button>';
+    ov.style.display="grid";
+    ov.querySelector("button").onclick=empezar;
+  }
+  function empezar(){
+    items=[];pops=[];score=0;t=TIEMPO;elapsed=0;spawn=0;px=W/2;
+    gp.textContent="0";gt.textContent=TIEMPO;
+    ov.style.display="none";running=true;last=performance.now();
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(bucle);
+  }
+  function fin(){
+    running=false;cancelAnimationFrame(raf);
+    var nuevo=score>rec;
+    if(nuevo){rec=score;guardar(CLAVE,rec);gr.textContent=rec}
+    mostrar("¡Se acabó el tiempo!","Hiciste "+score+" puntos."+(nuevo&&score>0?" ¡Nuevo récord! 🎉":""),"Jugar otra vez");
+    dibujar();
+  }
+  function actualizar(dt){
+    elapsed+=dt;t-=dt;
+    if(t<=0){t=0;gt.textContent="0";fin();return}
+    gt.textContent=Math.ceil(t);
+    var v=(keyR?1:0)-(keyL?1:0);
+    if(v)px=Math.max(30,Math.min(W-30,px+v*320*dt));
+    spawn-=dt;
+    if(spawn<=0){
+      spawn=Math.max(.36,.8-elapsed*.014);
+      var malo=Math.random()<.2,b=BUENOS[Math.floor(Math.random()*BUENOS.length)];
+      items.push({x:24+Math.random()*(W-48),y:-20,v:130+elapsed*3.2+Math.random()*60,e:malo?"coal":b[0],p:malo?-15:b[1]});
+    }
+    for(var i=items.length-1;i>=0;i--){
+      var it=items[i];it.y+=it.v*dt;
+      if(it.y>H-70&&it.y<H-18&&Math.abs(it.x-px)<40){
+        score=Math.max(0,score+it.p);gp.textContent=score;
+        pops.push({x:it.x,y:it.y,txt:(it.p>0?"+":"")+it.p,life:.7,bad:it.p<0});
+        items.splice(i,1);
+      }else if(it.y>H+24)items.splice(i,1);
+    }
+    for(var j=pops.length-1;j>=0;j--){pops[j].life-=dt;pops[j].y-=40*dt;if(pops[j].life<=0)pops.splice(j,1)}
+  }
+  function dibujar(){
+    ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(0,H-14,W,14);
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(it.e=="coal"){ctx.fillStyle="#2a2a2e";ctx.beginPath();ctx.arc(it.x,it.y,14,0,7);ctx.fill();ctx.fillStyle="#55555c";ctx.beginPath();ctx.arc(it.x-4,it.y-4,4,0,7);ctx.fill()}
+      else{ctx.font="30px "+EMO;ctx.fillText(it.e,it.x,it.y)}
+    }
+    ctx.font="52px "+EMO;ctx.fillText("🛷",px,H-42);
+    ctx.font="700 22px Barlow,sans-serif";
+    for(var j=0;j<pops.length;j++){var p=pops[j];ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.bad?"#ff8a8a":"#ffe08a";ctx.fillText(p.txt,p.x,p.y);ctx.globalAlpha=1}
+  }
+  function bucle(ts){
+    if(!running)return;
+    var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    actualizar(dt);
+    if(running){dibujar();raf=requestAnimationFrame(bucle)}
+  }
+  function mover(e){var r=cv.getBoundingClientRect();px=Math.max(30,Math.min(W-30,(e.clientX-r.left)/r.width*W));if(!running)dibujar()}
+  function kd(e){var k=e.key;if(k=="ArrowLeft"||k=="a"||k=="A"){keyL=true;e.preventDefault()}else if(k=="ArrowRight"||k=="d"||k=="D"){keyR=true;e.preventDefault()}}
+  function ku(e){var k=e.key;if(k=="ArrowLeft"||k=="a"||k=="A")keyL=false;else if(k=="ArrowRight"||k=="d"||k=="D")keyR=false}
+  cv.addEventListener("pointerdown",mover);
+  cv.addEventListener("pointermove",mover);
+  window.addEventListener("keydown",kd);window.addEventListener("keyup",ku);
+  window.addEventListener("resize",ajustar);
+  mostrar("Atrapa los regalos","Mueve el trineo con el dedo, el mouse o las flechas. Atrapa los regalos y evita el carbón. Tienes "+TIEMPO+" segundos.","Jugar");
+  ajustar();
+  return function(){running=false;cancelAnimationFrame(raf);window.removeEventListener("keydown",kd);window.removeEventListener("keyup",ku);window.removeEventListener("resize",ajustar)};
+}
+
+// ---------- juego 2: memoria navideña ----------
+function juegoMemoria(box){
+  var EM=["🎄","🎁","⭐","🕯️","🔔","🦌"],CLAVE="memoria",rec=leer(CLAVE);
+  var abiertas=[],bloqueo=false,movs=0,pares=0,timer=0,cartas=[];
+  box.innerHTML='<div class="mem"><div class="hud"><span>Movimientos <b id="mm">0</b></span><span>Parejas <b id="mp">0</b>/6</span><span>Récord <b id="mr">'+(rec?rec:"–")+'</b></span></div><div class="mg" id="mg"></div><div class="gov" style="display:none;border-radius:18px"></div></div>';
+  var mg=box.querySelector("#mg"),ov=box.querySelector(".gov"),mm=box.querySelector("#mm"),mp=box.querySelector("#mp"),mr=box.querySelector("#mr");
+  function barajar(){
+    cartas=EM.concat(EM);
+    for(var i=cartas.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=cartas[i];cartas[i]=cartas[j];cartas[j]=x}
+  }
+  function nuevo(){
+    clearTimeout(timer);abiertas=[];bloqueo=false;movs=0;pares=0;
+    mm.textContent="0";mp.textContent="0";ov.style.display="none";
+    barajar();
+    mg.innerHTML=cartas.map(function(e,i){return '<button class="mc" type="button" data-i="'+i+'" aria-label="Carta '+(i+1)+'"><span class="mi"><span class="mb">✦</span><span class="mf">'+e+'</span></span></button>'}).join("");
+  }
+  function ganar(){
+    var nuevoRec=!rec||movs<rec;
+    if(nuevoRec){rec=movs;guardar(CLAVE,rec);mr.textContent=rec}
+    ov.innerHTML='<h3>¡Lo lograste!</h3><p>Encontraste todas las parejas en '+movs+' movimientos.'+(nuevoRec?" ¡Nuevo récord! 🎉":"")+'</p><button type="button">Jugar otra vez</button>';
+    ov.style.display="grid";
+    ov.querySelector("button").onclick=nuevo;
+  }
+  mg.addEventListener("click",function(e){
+    var b=e.target.closest(".mc");
+    if(!b||bloqueo||b.classList.contains("f")||b.classList.contains("ok"))return;
+    b.classList.add("f");abiertas.push(b);
+    if(abiertas.length==2){
+      movs++;mm.textContent=movs;
+      var a=abiertas[0],c=abiertas[1];
+      if(cartas[+a.dataset.i]==cartas[+c.dataset.i]){
+        a.classList.remove("f");c.classList.remove("f");a.classList.add("ok");c.classList.add("ok");
+        abiertas=[];pares++;mp.textContent=pares;
+        if(pares==6)timer=setTimeout(ganar,500);
+      }else{
+        bloqueo=true;
+        timer=setTimeout(function(){a.classList.remove("f");c.classList.remove("f");abiertas=[];bloqueo=false},800);
+      }
+    }
+  });
+  nuevo();
+  return function(){clearTimeout(timer)};
+}
+
+// ---------- páginas de cada día ----------
+function montarJuego(tipo){
+  detener();
+  var tabs=app.querySelectorAll(".gtabs button"),box=document.getElementById("gbox");
+  for(var i=0;i<tabs.length;i++)tabs[i].setAttribute("aria-selected",tabs[i].getAttribute("data-g")==tipo?"true":"false");
+  box.innerHTML="";
+  limpiar=tipo=="regalos"?juegoRegalos(box):juegoMemoria(box);
 }
 
 function dia(n,pv){
-  var c="";
+  ultimo=n;
+  var c="",bloqueado=false;
   if(n==1){
     c='<span class="tag">Guía</span><h2>'+GUIA.titulo+'</h2><p>'+GUIA.intro+'</p><ol class="steps">'+GUIA.pasos.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ol>';
   }else if(n==2){
     c=foto(MAQUINA.foto,"ph")+'<span class="tag">Día 2</span><h2>'+MAQUINA.titulo+'</h2><p>'+MAQUINA.texto+'</p>';
   }else if(!abierto(n,pv)){
-    c='<div class="lock">'+BOX+'<h2>Todavía no es el día</h2><p>Esta pista se abre el '+n+' de diciembre. '+faltan(n)+'.</p></div>';
+    bloqueado=true;
+    c='<div class="lockh">'+BOX.replace('width="92"','width="64"')+'<div><h2>Todavía no es el día</h2><p>Esta pista se abre el '+n+' de diciembre. '+faltan(n)+'.</p></div></div>'
+     +'<p class="gt">Mientras esperas, juega</p>'
+     +'<div class="gtabs" role="tablist"><button type="button" role="tab" data-g="regalos">🎁 Atrapa regalos</button><button type="button" role="tab" data-g="memoria">🎄 Memoria</button></div>'
+     +'<div class="game" id="gbox"></div>';
   }else{
     var x=DIAS[n]||{};
     c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p class="pista">'+(x.pista||"La pista de este día se está preparando.")+'</p>';
@@ -345,16 +543,47 @@ function dia(n,pv){
       c+='<div class="gift">'+BOX+'<h3>Tu regalo</h3><p>Se revela el '+DIA_REGALOS+' de diciembre. '+faltan(DIA_REGALOS)+'.</p></div>';
     }
   }
-  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+'<a href="#">Inicio</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+' →</a>':'<span></span>')+'</div>';
+  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+'<a class="c" href="#">Camino</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+' →</a>':'<span></span>')+'</div>';
+  if(bloqueado){
+    var tabs=app.querySelectorAll(".gtabs button");
+    for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){montarJuego(this.getAttribute("data-g"))};
+    montarJuego(n%2?"memoria":"regalos");
+  }
 }
 
 function route(){
+  detener();
   HOY=new Date();
   var m=/^dia(\d{1,2})(-prueba)?$/.exec(location.hash.slice(1));
-  if(m&&+m[1]>=1&&+m[1]<=31)dia(+m[1],!!m[2]);else home();
-  window.scrollTo(0,0);
+  if(m&&+m[1]>=1&&+m[1]<=31){dia(+m[1],!!m[2]);window.scrollTo(0,0)}else home();
 }
 window.addEventListener("hashchange",route);route();
+
+// recalcular el camino si cambia entre móvil y PC
+var rt=0;
+window.addEventListener("resize",function(){
+  clearTimeout(rt);
+  rt=setTimeout(function(){
+    if(!/^dia/.test(location.hash.slice(1))&&colsAhora()!==COLS)home(true);
+  },200);
+});
+
+// deslizar para cambiar de día (móvil) y flechas (PC)
+var tx=0,ty=0;
+app.addEventListener("touchstart",function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+app.addEventListener("touchend",function(e){
+  var m=/^dia(\d{1,2})$/.exec(location.hash.slice(1));
+  if(!m||(e.target.closest&&e.target.closest(".game")))return;
+  var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dx)>80&&Math.abs(dy)<45){var n=+m[1]+(dx<0?1:-1);if(n>=1&&n<=31)location.hash="dia"+n}
+},{passive:true});
+window.addEventListener("keydown",function(e){
+  if(document.getElementById("perfil").open||document.querySelector(".game"))return;
+  var m=/^dia(\d{1,2})$/.exec(location.hash.slice(1));
+  if(!m)return;
+  var n=+m[1]+(e.key=="ArrowRight"?1:e.key=="ArrowLeft"?-1:0);
+  if(n!=+m[1]&&n>=1&&n<=31)location.hash="dia"+n;
+});
 
 // ---------- pop up de perfil ----------
 var dlg=document.getElementById("perfil"), pc=document.getElementById("pc");
@@ -370,7 +599,7 @@ function armarPerfil(){
   pc.querySelector(".cerrar").onclick=cerrar;
 }
 function corazones(){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  if(reducido())return;
   var h=pc.querySelector(".hearts");if(!h)return;
   for(var i=0;i<14;i++){
     var e=document.createElement("i");e.textContent=i%3?"♥":"✦";
@@ -388,7 +617,7 @@ document.getElementById("abrirPerfil").addEventListener("click",abrir);
 dlg.addEventListener("click",function(e){if(e.target===dlg)cerrar()});
 
 // ---------- nieve ----------
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+if(!reducido()){
   var s=document.getElementById("snow");
   for(var k=0;k<24;k++){var e=document.createElement("i"),z=3+Math.random()*4;
     e.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(10+Math.random()*10)+"s;animation-delay:-"+Math.random()*16+"s";
