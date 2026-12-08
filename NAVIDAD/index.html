@@ -5,68 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feliz Navidad, Ana María</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#a8d5cf;--ink:#1b4565;--card:#f7fbf8;--accent:#f2623f;--gold:#f0b45e;--teal:#2e97ae;--soft:#2f6a80;--line:#8fc3bd;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#11283a;--ink:#eaf4f1;--card:#1b3f57;--accent:#ff7a58;--gold:#f0b45e;--teal:#4fb3c8;--soft:#a9cfd6;--line:#2b5873;color-scheme:dark}}
+:root{--bg:#a8d5cf;--ink:#1b4565;--card:#f7fbf8;--tint:#e3f2ee;--accent:#f2623f;--gold:#f0b45e;--teal:#2e97ae;--soft:#2f6a80;--line:#8fc3bd;--glow1:rgba(255,255,255,.55);--glow2:rgba(242,98,63,.14);--shadow:rgba(27,69,101,.35);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11283a;--ink:#eaf4f1;--card:#1b3f57;--tint:#234c66;--accent:#ff7a58;--gold:#f0b45e;--teal:#4fb3c8;--soft:#a9cfd6;--line:#2b5873;--glow1:rgba(79,179,200,.16);--glow2:rgba(255,122,88,.12);--shadow:rgba(0,0,0,.55);color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;color:var(--ink);font:400 18px/1.6 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:radial-gradient(900px 520px at 88% -8%,var(--glow1),transparent 62%),radial-gradient(700px 520px at -10% 32%,var(--glow2),transparent 62%),var(--bg);background-attachment:fixed;min-height:100vh}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,108vh)}}
 .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 1.3rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.logo i{width:46px;height:46px;border-radius:50%;background:var(--ink);display:block;overflow:hidden;border:3px solid var(--card)}
-.logo i img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* encabezado */
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;font:700 1.35rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.av{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--accent));color:#fff;border:3px solid var(--card);box-shadow:0 6px 16px -6px var(--shadow);overflow:visible;font:700 1.1rem "Barlow Condensed",sans-serif}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--gold);opacity:.0;pointer-events:none}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:20px}
 nav a:hover{color:var(--accent)}
+
 h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0;text-transform:uppercase}
 h1{font-size:clamp(3rem,9vw,5.2rem)}
 h2{font-size:clamp(2rem,6vw,2.8rem)}
-.hero{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:10px 0 36px}
-.hero svg{width:min(52%,220px);justify-self:center}
-.hero p{max-width:34ch;margin:16px 0 0;color:var(--soft)}
-@media(min-width:760px){.hero{grid-template-columns:1fr 1.1fr;gap:40px}.hero svg{width:min(100%,300px)}}
-.count{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;background:var(--card);font-weight:600}
-.btn{display:inline-block;margin:24px 0 0;padding:13px 26px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.03em;text-decoration:none}
-.btn:hover{background:var(--accent);color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin:18px 0 12px}
-.days a{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:12px;color:var(--ink);text-decoration:none;font:700 1.5rem "Barlow Condensed",sans-serif}
+
+/* portada */
+.hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;padding:10px 0 34px}
+.treeBox{position:relative;justify-self:center;width:min(60%,250px)}
+.treeBox::before{content:"";position:absolute;inset:8% -14% 0;border-radius:50%;background:radial-gradient(circle,var(--card) 0,transparent 68%);opacity:.85}
+.treeBox svg{position:relative;width:100%;filter:drop-shadow(0 18px 18px var(--shadow))}
+.st{position:absolute;color:var(--gold);font-size:1.4rem;line-height:1}
+.st.a{top:4%;left:-6%}.st.b{top:20%;right:-8%;font-size:1rem}.st.c{bottom:14%;left:-12%;font-size:1.1rem}
+.hero p{max-width:34ch;margin:16px 0 0;color:var(--soft);font-size:1.12rem}
+.count{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:999px;background:var(--card);font-weight:600;box-shadow:0 8px 18px -10px var(--shadow)}
+.btn{display:inline-block;margin:24px 0 0;padding:14px 28px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 1.15rem "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 12px 22px -12px var(--shadow);transition:transform .2s,background .2s}
+.btn:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1.1fr;gap:40px}.treeBox{width:min(100%,310px)}}
+
+/* días */
+.sec{font:700 1.6rem "Barlow Condensed",sans-serif;margin:30px 0 0;letter-spacing:.02em}
+.prog{height:10px;border-radius:999px;background:var(--card);margin:12px 0 0;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.prog b{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--accent))}
+.progt{color:var(--soft);font-size:.95rem;margin:6px 0 0}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:12px;margin:18px 0 14px}
+.days a{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:16px;color:var(--ink);text-decoration:none;font:700 1.6rem "Barlow Condensed",sans-serif;box-shadow:0 10px 18px -12px var(--shadow);transition:transform .18s,box-shadow .18s}
+.days a:hover{transform:translateY(-3px);box-shadow:0 16px 22px -12px var(--shadow)}
 .days a.g{background:var(--accent);color:#fff}
 .days a.m{background:var(--teal);color:#fff}
 .days a.s{background:var(--gold);color:#1b4565}
-.days a.l{opacity:.55}
+.days a.h{outline:3px solid var(--gold);outline-offset:2px}
+.days a.l{opacity:.6}
+.days a.l::after{content:"🔒";position:absolute;right:5px;bottom:3px;font-size:.62rem}
 .leg{color:var(--soft);font-size:.95rem;margin:0 0 56px;max-width:60ch}
-.sec{font:700 1.5rem "Barlow Condensed",sans-serif;margin:34px 0 0}
-.card{background:var(--card);border-radius:22px;padding:30px 24px;max-width:640px;margin:10px auto 0}
-.card img.ph{width:100%;border-radius:14px;display:block;margin:0 0 22px}
-.tag{display:inline-block;background:var(--accent);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:3px 12px;border-radius:4px;margin-bottom:14px}
+
+/* tarjeta del día */
+.card{position:relative;background:var(--card);border-radius:28px;padding:34px 26px 30px;max-width:640px;margin:14px auto 0;box-shadow:0 30px 40px -28px var(--shadow);overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--accent))}
+.card img.ph{width:100%;border-radius:18px;display:block;margin:0 0 22px;box-shadow:0 14px 24px -16px var(--shadow)}
+.tag{display:inline-block;background:var(--accent);color:#fff;font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:4px 14px;border-radius:999px;margin-bottom:14px}
 .card p{margin:14px 0 0}
+.pista{position:relative;font:600 1.75rem/1.4 Caveat,"Segoe Script",cursive;padding:6px 6px 0 34px;margin-top:16px}
+.pista::before{content:"“";position:absolute;left:0;top:-10px;font:700 4rem/1 "Barlow Condensed",serif;color:var(--gold)}
 .steps{padding-left:22px;margin:16px 0 0}.steps li{margin:10px 0}
-.gift{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line);text-align:center}
-.gift h3{font:700 1.6rem "Barlow Condensed",sans-serif;margin:8px 0 0;text-transform:uppercase}
+.gift{margin-top:28px;padding-top:24px;border-top:2px dashed var(--line);text-align:center}
+.gift h3{font:700 1.7rem "Barlow Condensed",sans-serif;margin:8px 0 0;text-transform:uppercase;letter-spacing:.02em}
 .gift p{color:var(--soft)}
-.gift.on{text-align:left}.gift.on p{color:var(--ink)}
+.gift.on{text-align:left;background:var(--tint);border:0;border-radius:20px;padding:22px 20px;margin-top:26px}
+.gift.on p{color:var(--ink);margin-top:10px}
+.gift.on img.ph{margin:14px 0 0}
 .lock{text-align:center;padding:12px 0}
-.pn{display:flex;justify-content:space-between;max-width:640px;margin:20px auto 0}
-.pn a{color:var(--ink);font-weight:600;text-decoration:none}
+.pn{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:22px auto 0}
+.pn a{color:var(--ink);font-weight:600;text-decoration:none;background:var(--card);padding:8px 18px;border-radius:999px;box-shadow:0 8px 16px -10px var(--shadow)}
+.pn a:hover{color:var(--accent)}
+.pn span{min-width:60px}
 footer{padding:50px 0 40px;text-align:center;color:var(--soft)}
+
+/* pop up de perfil */
+dialog#perfil{border:0;padding:0;background:transparent;width:min(92vw,420px);max-width:none;max-height:none;overflow:visible;color:var(--ink)}
+dialog#perfil::backdrop{background:rgba(8,26,40,.62);backdrop-filter:blur(5px)}
+.pc{position:relative;background:var(--card);border-radius:30px;overflow:hidden;text-align:center;padding:0 24px 26px;max-height:88vh;overflow-y:auto;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.pb{height:116px;margin:0 -24px;background:linear-gradient(135deg,var(--teal),var(--accent) 70%,var(--gold))}
+.pav{position:relative;width:136px;height:136px;margin:-68px auto 0;border-radius:50%;border:6px solid var(--card);background:linear-gradient(135deg,var(--teal),var(--accent));color:#fff;display:grid;place-items:center;font:700 2.6rem "Barlow Condensed",sans-serif;box-shadow:0 14px 24px -12px var(--shadow);overflow:hidden}
+.pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc h2{margin-top:14px}
+.rol{color:var(--accent);font:700 1.25rem "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
+.chips span{background:var(--tint);padding:6px 14px;border-radius:999px;font-weight:600;font-size:.95rem}
+.chips span:nth-child(3n+1){background:var(--accent);color:#fff}
+.msg{font:600 1.5rem/1.35 Caveat,"Segoe Script",cursive;margin:20px 6px 0}
+.firma{color:var(--soft);margin:6px 0 0;font-size:.95rem}
+.cerrar{margin-top:20px;padding:12px 28px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 1.1rem "Barlow Condensed",sans-serif;letter-spacing:.05em;cursor:pointer}
+.cerrar:hover{background:var(--accent);color:#fff}
+.x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.x:hover{background:rgba(255,255,255,.5)}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:-24px;font-style:normal;color:var(--accent);opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+  .st{animation:tw 2.6s ease-in-out infinite}.st.b{animation-delay:.8s}.st.c{animation-delay:1.6s}
+  @keyframes tw{50%{opacity:.35;transform:scale(.8)}}
+  .av::after{animation:pulso 2.4s ease-out infinite}
+  @keyframes pulso{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}
+  dialog#perfil[open] .pc{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+  .hearts i{animation:sube 3.4s ease-in forwards}
+  @keyframes sube{10%{opacity:.9}100%{opacity:0;transform:translateY(-420px) rotate(20deg)}}
+}
 </style>
 </head>
 <body>
 <div id="snow"></div>
 <div class="wrap">
-<header><a class="logo" href="#"><i><img src="perfil.jpeg" alt="Ana María" onerror="this.remove()"></i>Ana María</a><nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav></header>
+<header>
+  <button class="logo" id="abrirPerfil" type="button" aria-haspopup="dialog" aria-label="Ver el perfil de Ana María"><span class="av"><b>AM</b><img src="perfil.jpeg" alt="" onerror="this.remove()"></span><span>Ana María</span></button>
+  <nav><a href="#">Inicio</a><a href="#dia1">Guía</a></nav>
+</header>
 <main id="app"></main>
 <footer>Con amor, Gabriel</footer>
 </div>
+
+<dialog id="perfil" aria-labelledby="pNombre">
+  <div class="pc" id="pc"></div>
+</dialog>
+
 <script>
 // =================== EDITA AQUÍ ===================
 var ANO = 2026;        // año del calendario
 var DIA_REGALOS = 24;  // desde este día de diciembre se revelan todos los regalos
+
+// Pop up de perfil (se abre al tocar la foto de arriba)
+var PERFIL = {
+  nombre: "Ana María",
+  rol: "Novia de Gabriel",
+  etiquetas: [
+    "La mejor novia del mundo",
+    "La más lindaaa",
+    "La mejor empresaria",
+    "Mi persona favorita",
+    "Mi socia de sueños",
+    "Mi mejor decisión"
+  ],
+  mensaje: "Gracias por estar a mi lado, por tus ideas, tu fuerza y tu sonrisa. Contigo todo se siente más bonito.",
+  firma: "Con todo mi amor, Gabriel"
+};
 
 // Día 1: la guía (siempre visible)
 var GUIA = {
@@ -140,14 +224,17 @@ function regaloListo(pv,x){return pv||(x&&x.ya)||HOY>=fecha(DIA_REGALOS)}
 function foto(src,cls){return src?'<img class="'+cls+'" src="'+src+'" alt="" onerror="this.remove()">':''}
 
 function home(){
-  var d="";
+  var d="",ab=0,hoyN=(HOY.getFullYear()==ANO&&HOY.getMonth()==11)?HOY.getDate():0;
   for(var i=1;i<=31;i++){
     var c=i==1?"g":i==2?"m":i==DIA_REGALOS?"s":"";
-    if(!abierto(i))c+=" l";
+    if(i==hoyN)c+=" h";
+    if(abierto(i))ab++;else c+=" l";
     d+='<a href="#dia'+i+'" class="'+c+'" aria-label="Día '+i+'">'+i+'</a>';
   }
   var cuenta=regaloListo()?"Tus regalos ya están listos":faltan(DIA_REGALOS)+" para tus regalos";
-  app.innerHTML='<section class="hero">'+TREE+'<div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section><p class="sec">Tus días</p><div class="days">'+d+'</div><p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, cada día trae una pista o un regalo. Los regalos que siguen escondidos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
+  app.innerHTML='<section class="hero"><div class="treeBox">'+TREE+'<span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span></div><div><h1>Feliz Navidad, Ana María</h1><p>Una sorpresa por descubrir cada día. Empieza por la guía.</p><span class="count">'+cuenta+'</span><br><a class="btn" href="#dia1">Ver la guía</a></div></section>'
+   +'<p class="sec">Tus días</p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="31" aria-valuenow="'+ab+'"><b style="width:'+Math.round(ab/31*100)+'%"></b></div><p class="progt">Llevas '+ab+' de 31 días abiertos</p>'
+   +'<div class="days">'+d+'</div><p class="leg">Día 1: la guía. Día 2: tu máquina. Del 3 en adelante, cada día trae una pista o un regalo. Los regalos que siguen escondidos se revelan el '+DIA_REGALOS+' de diciembre.</p>';
 }
 
 function dia(n,pv){
@@ -160,14 +247,14 @@ function dia(n,pv){
     c='<div class="lock">'+BOX+'<h2>Todavía no es el día</h2><p>Esta pista se abre el '+n+' de diciembre. '+faltan(n)+'.</p></div>';
   }else{
     var x=DIAS[n]||{};
-    c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p>'+(x.pista||"La pista de este día se está preparando.")+'</p>';
+    c=foto(x.foto,"ph")+'<span class="tag">Día '+n+'</span><h2>Tu pista</h2><p class="pista">'+(x.pista||"La pista de este día se está preparando.")+'</p>';
     if(regaloListo(pv,x)){
       c+='<div class="gift on"><h3>Tu regalo</h3>'+foto(x.regaloFoto===undefined?"dia"+n+".jpeg":x.regaloFoto,"ph")+'<p>'+(x.regalo||"Tu regalo se está preparando.")+'</p></div>';
     }else{
       c+='<div class="gift">'+BOX+'<h3>Tu regalo</h3><p>Se revela el '+DIA_REGALOS+' de diciembre. '+faltan(DIA_REGALOS)+'.</p></div>';
     }
   }
-  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">Día '+(n-1)+'</a>':'<span></span>')+'<a href="#">Inicio</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+'</a>':'<span></span>')+'</div>';
+  app.innerHTML='<div class="card">'+c+'</div><div class="pn">'+(n>1?'<a href="#dia'+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+'<a href="#">Inicio</a>'+(n<31?'<a href="#dia'+(n+1)+'">Día '+(n+1)+' →</a>':'<span></span>')+'</div>';
 }
 
 function route(){
@@ -178,6 +265,38 @@ function route(){
 }
 window.addEventListener("hashchange",route);route();
 
+// ---------- pop up de perfil ----------
+var dlg=document.getElementById("perfil"), pc=document.getElementById("pc");
+function armarPerfil(){
+  var ini=PERFIL.nombre.split(" ").map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase();
+  pc.innerHTML='<div class="pb"></div><button class="x" type="button" aria-label="Cerrar">✕</button>'
+   +'<div class="pav"><b>'+ini+'</b><img src="perfil.jpeg" alt="Foto de '+PERFIL.nombre+'" onerror="this.remove()"></div>'
+   +'<h2 id="pNombre">'+PERFIL.nombre+'</h2><p class="rol">'+PERFIL.rol+'</p>'
+   +'<div class="chips">'+PERFIL.etiquetas.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div>'
+   +'<p class="msg">'+PERFIL.mensaje+'</p><p class="firma">'+PERFIL.firma+'</p>'
+   +'<button class="cerrar" type="button">Cerrar</button><div class="hearts" aria-hidden="true"></div>';
+  pc.querySelector(".x").onclick=cerrar;
+  pc.querySelector(".cerrar").onclick=cerrar;
+}
+function corazones(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var h=pc.querySelector(".hearts");if(!h)return;
+  for(var i=0;i<14;i++){
+    var e=document.createElement("i");e.textContent=i%3?"♥":"✦";
+    e.style.cssText="left:"+(Math.random()*92+2)+"%;font-size:"+(14+Math.random()*16)+"px;animation-delay:"+(Math.random()*1.6)+"s;animation-duration:"+(2.6+Math.random()*1.6)+"s";
+    h.appendChild(e);
+  }
+}
+function abrir(){
+  armarPerfil();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  corazones();
+}
+function cerrar(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
+document.getElementById("abrirPerfil").addEventListener("click",abrir);
+dlg.addEventListener("click",function(e){if(e.target===dlg)cerrar()});
+
+// ---------- nieve ----------
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
   var s=document.getElementById("snow");
   for(var k=0;k<24;k++){var e=document.createElement("i"),z=3+Math.random()*4;
