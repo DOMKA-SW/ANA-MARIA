@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz 2027, mi amor</title>
+<meta name="claude:search" content="Tarjeta interactiva de Año Nuevo 2027 para una pareja, con fuegos artificiales, portada, rompecabezas de fotos y créditos de película.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,400;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#070b22;--azul:#4a78f0;--oro:#ffd879;--rosa:#ff8fb3;--luz:#fdf7ec;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--noche);color:var(--luz);font-family:Fraunces,Georgia,serif;overflow:hidden}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+section{height:100%;min-height:560px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:48px 20px;position:relative}
+.mano{font-family:Caveat,cursive;font-size:clamp(28px,8vw,44px)}
+h1{font-size:clamp(100px,32vw,300px);font-weight:900;line-height:.95;background:linear-gradient(#fff,var(--oro) 55%,#c98a2b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #ffb54766);animation:entra 2.4s ease both}
+@keyframes entra{from{opacity:0;transform:scale(1.5);letter-spacing:.2em}}
+h2{font-size:clamp(28px,7vw,48px);font-weight:900}
+button{font:inherit;border:0;border-radius:40px;background:var(--oro);color:var(--noche);padding:13px 28px;cursor:pointer}
+#portada{background:radial-gradient(circle at 50% 40%,#fff,#d9d5cc);color:#14204a}
+#portada h2{color:var(--azul);font-size:clamp(64px,19vw,120px)}
+.marco{position:relative;width:min(84vw,380px)}
+.marco img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:46% 46% 12px 12px;display:block}
+.marco svg{position:absolute;inset:-46px -30px 0;width:calc(100% + 60px);height:calc(100% + 46px);overflow:visible}
+.marco text{font:700 27px Caveat,cursive;fill:#14204a;letter-spacing:3px}
+.tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(88vw,46vh,400px);aspect-ratio:1;transition:gap .8s}
+.tablero button{border-radius:3px;padding:0;background-size:300% 300%;aspect-ratio:1}
+.tablero button.sel{outline:4px solid var(--oro);transform:scale(.93)}
+.tablero.listo{gap:0;box-shadow:0 0 50px #ffd87999}
+.puntos{display:flex;gap:8px}.puntos i{width:9px;height:9px;border-radius:9px;background:#fff4}.puntos i.on{background:var(--oro)}
+.jardin,.carta{background:radial-gradient(circle,#fffdf8,#eee6d8);color:#5a2a2a;overflow:hidden}
+.jardin h2{font:700 clamp(46px,13vw,80px)/.9 Caveat,cursive;color:#c8643c;z-index:1}
+#flores{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.polaroid{background:#fff;padding:10px 10px 38px;box-shadow:0 12px 30px #0003;rotate:-5deg;z-index:1;font-size:34px;position:relative}
+.polaroid img{display:block;width:min(52vw,28vh,250px);aspect-ratio:1;object-fit:cover}
+.polaroid span{position:absolute;bottom:-14px;right:-22px}
+.recorte{position:absolute;left:-30px;bottom:-10px;width:230px;rotate:8deg;background:#e5d3b3;padding:10px;font-size:17px;line-height:1.1;opacity:.85;clip-path:polygon(0 8%,30% 0,65% 10%,100% 3%,94% 100%,0 100%)}
+.jardin button{z-index:1}
+.hoja{background:#fffaf0 repeating-linear-gradient(transparent 0 31px,#d9b8a555 31px 32px);width:min(90vw,460px);max-height:76%;overflow-y:auto;padding:32px 26px;box-shadow:0 18px 45px #0003;text-align:left;font:700 25px/32px Caveat,cursive;white-space:pre-line;position:relative}
+#alas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cine{background:#000;overflow:hidden}
+.cine::before,.cine::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:2}
+.cine::before{top:0;border-bottom:1px solid #333}.cine::after{bottom:0;border-top:1px solid #333}
+.rollo{animation:sube 30s linear infinite;max-width:30ch;font-size:21px;line-height:1.7}
+.rollo p{margin-bottom:38px}
+@keyframes sube{from{transform:translateY(75vh)}to{transform:translateY(-105%)}}
+@media(prefers-reduced-motion:reduce){h1,.rollo{animation:none}.rollo{font-size:17px}.rollo p{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<section>
+  <p class="mano">Feliz año</p>
+  <h1>2027</h1>
+  <p class="mano" style="color:var(--rosa)">Mi amor</p>
+  <p style="opacity:.6;margin-top:30px">Desliza hacia arriba</p>
+</section>
+<section id="portada">
+  <h2>¡Hola!</h2>
+  <div class="marco" style="margin-top:30px">
+    <img id="pareja" alt="Nuestra foto">
+    <svg viewBox="0 0 440 430" aria-hidden="true">
+      <path id="a" d="M40 130Q75 35 185 35" fill="none"/><path id="b" d="M255 35Q365 35 400 130" fill="none"/>
+      <text><textPath href="#a" id="n1"></textPath></text><text><textPath href="#b" id="n2"></textPath></text>
+      <path d="M45 200Q5 300 15 425M395 200Q435 300 425 425" fill="none" stroke="#f2cf3a" stroke-width="5" stroke-linecap="round"/>
+      <text x="200" y="45" style="fill:#e5383b;font-size:40px">&lt;3</text>
+    </svg>
+  </div>
+  <p style="font-size:21px">Tú y yo, mi lugar favorito</p>
+  <p class="mano" style="color:#e0568a">(y vamos por más)</p>
+</section>
+<section>
+  <h2>Arma nuestros recuerdos</h2>
+  <p id="msg" aria-live="polite">Toca dos piezas para cambiarlas de lugar</p>
+  <div class="tablero" id="tab"></div>
+  <div class="puntos" id="puntos"></div>
+  <div><button id="ant">Anterior</button> <button id="sig">Siguiente</button></div>
+</section>
+<section class="jardin">
+  <canvas id="flores" aria-hidden="true"></canvas>
+  <h2>Cómo cambió mi vida<br>después de ti</h2>
+  <div class="polaroid"><img id="foto2" alt="Nosotros"><span>💐💕</span></div>
+  <button id="abrir">Abrir mi carta 💌</button>
+  <div class="recorte" aria-hidden="true">love you loved love true love always love you loved love true love</div>
+</section>
+<section class="carta" id="carta">
+  <div class="hoja" id="texto"></div>
+</section>
+<section class="cine">
+  <div class="rollo">
+    <h2>Nuestra película</h2><p></p>
+    <p>Protagonizada por la persona que hace bonitos mis días.</p>
+    <p>Gracias por cada risa, cada abrazo y cada “ya voy en camino”.</p>
+    <p>Y que muy pronto sea: “ya vamos a nuestra casa, amor”.</p>
+    <p>Gracias por quedarte en los días fáciles y en los difíciles.</p>
+    <p>En 2027 quiero más viajes, más comidas juntos y más fotos movidas.</p>
+    <p>Y sobre todo, quiero seguir eligiéndote.</p>
+    <p class="mano">Continuará…</p>
+  </div>
+</section>
+<section>
+  <h2>Pide un deseo, mi amor</h2>
+  <p>Mi deseo es estar siempre a tu lado.</p>
+  <button id="boom">Lanzar fuegos</button>
+  <p class="mano" style="color:var(--oro)">Te amo. Feliz 2027</p>
+</section>
+</main>
+<script>
+// PERSONALIZAR: nombres y fotos (la primera es la portada; las demás, rompecabezas)
+const NOMBRES=['YO','TÚ'], FOTOS=['','','',''];
+const $=id=>document.getElementById(id);
+function relleno(i){
+  const c=document.createElement('canvas');c.width=c.height=600;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,600,600),p=[['#4a78f0','#ff8fb3'],['#221a5c','#ffb547'],['#0f6e6a','#ffd879'],['#7a1f5c','#ff9a6b']][i%4];
+  g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);x.fillStyle=g;x.fillRect(0,0,600,600);
+  x.fillStyle='#fff';x.textAlign='center';x.font='230px serif';x.fillText('♥',300,350);
+  x.font='48px serif';x.fillText(i?'Foto '+i:'Nuestra foto',300,470);x.fillText('2027',100,80);
+  return c.toDataURL('image/jpeg',.85);
+}
+const fotos=FOTOS.map((f,i)=>f||relleno(i));
+$('pareja').src=fotos[0];$('n1').textContent=NOMBRES[0];$('n2').textContent=NOMBRES[1];
+const juegos=fotos.slice(1);let n=0,sel=null,orden=[];
+function nuevo(){
+  orden=[...Array(9).keys()];
+  for(let i=8;i;i--){const j=Math.random()*i|0;[orden[i],orden[j]]=[orden[j],orden[i]]}
+  sel=null;$('msg').textContent='Toca dos piezas para cambiarlas de lugar';
+  $('puntos').innerHTML=juegos.map((_,i)=>'<i class="'+(i==n?'on':'')+'"></i>').join('');
+  pinta();
+}
+function pinta(){
+  const ok=orden.every((v,i)=>v==i),t=$('tab');t.classList.toggle('listo',ok);t.innerHTML='';
+  orden.forEach((v,i)=>{
+    const b=document.createElement('button');b.setAttribute('aria-label','Pieza '+(i+1));
+    b.style.backgroundImage='url('+juegos[n]+')';b.style.backgroundPosition=(v%3)*50+'% '+(v/3|0)*50+'%';
+    if(sel===i)b.className='sel';
+    b.onclick=()=>{if(ok)return;if(sel===null)sel=i;else{[orden[i],orden[sel]]=[orden[sel],orden[i]];sel=null}pinta()};
+    t.appendChild(b);
+  });
+  if(ok){$('msg').textContent='¡Lo lograste! Como nosotros, todo encaja.';show(3)}
+}
+$('sig').onclick=()=>{n=(n+1)%juegos.length;nuevo()};
+$('ant').onclick=()=>{n=(n+juegos.length-1)%juegos.length;nuevo()};
+const cv=$('fx'),c=cv.getContext('2d');let W,H,P=[],R=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();onresize=size;
+function cohete(x=W*(.1+Math.random()*.8),y=H*(.1+Math.random()*.35)){R.push({x,y:H,ty:y,h:Math.random()*360})}
+function explota(r){
+  const oro=Math.random()<.3;
+  for(let i=0;i<110;i++){const a=Math.random()*6.283,s=Math.sqrt(Math.random())*(oro?4.5:6);
+    P.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,v:1,d:oro?.007:.012,h:oro?42:r.h+Math.random()*30})}
+}
+function show(k){for(let i=0;i<k;i++)setTimeout(cohete,i*320)}
+function punto(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+(function loop(){
+  c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.2)';c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  R=R.filter(r=>{r.y-=Math.max(4,(r.y-r.ty)*.045);punto(r.x,r.y,2.2,'#ffe9b0');if(r.y<=r.ty+4){explota(r);return false}return true});
+  P=P.filter(p=>{p.vx*=.97;p.vy=p.vy*.97+.045;p.x+=p.vx;p.y+=p.vy;p.v-=p.d;
+    if(p.v>0)punto(p.x,p.y,1.8,`hsla(${p.h},100%,${55+p.v*30}%,${p.v*(Math.random()<.9?1:.3)})`);return p.v>0});
+  requestAnimationFrame(loop);
+})();
+const main=document.querySelector('main');
+setInterval(()=>{if(!document.hidden&&main.scrollTop<innerHeight/2)cohete()},650);
+show(5);
+$('boom').onclick=()=>show(14);
+onpointerdown=e=>{if(!e.target.closest('button'))cohete(e.clientX,e.clientY)};
+nuevo();
+// PERSONALIZAR: escribe aquí la carta
+const CARTA=`Mi amor:
+
+(Aquí va tu carta. Envíamela y la pongo tal como la escribas.)
+
+Con todo mi amor,
+yo`;
+$('texto').textContent=CARTA;$('foto2').src=fotos[0];
+$('abrir').onclick=()=>$('carta').scrollIntoView({behavior:'smooth'});
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fl=$('flores'),f=fl.getContext('2d'),az=(a,b)=>a+Math.random()*(b-a);
+const tallos=[...Array(26)].map((_,i)=>({x:(i+Math.random())/26,h:az(.3,.92),k:az(-40,40),r:az(9,21),t:[345,18,42,310,355][i%5]}));
+let crece=calma?1:0,verJ=false;
+new IntersectionObserver(e=>verJ=e[0].isIntersecting,{threshold:.4}).observe(fl.parentNode);
+function jardin(ms){
+  requestAnimationFrame(jardin);if(!verJ)return;
+  const w=fl.width=fl.clientWidth,h=fl.height=fl.clientHeight;crece=Math.min(1,crece+.006);
+  tallos.forEach((t,i)=>{
+    const v=calma?0:Math.sin(ms/900+i)*7,x=t.x*w,y=h-t.h*h*crece,xf=x+t.k*crece+v;
+    f.strokeStyle='#4d7a46';f.lineWidth=2;f.beginPath();f.moveTo(x,h);f.quadraticCurveTo(x-t.k/2,(h+y)/2,xf,y);f.stroke();
+    const r=t.r*Math.max(0,crece*2-1);
+    for(let p=0;p<8;p++){f.save();f.translate(xf,y);f.rotate(p*.785+i);f.fillStyle=`hsla(${t.t},85%,62%,.8)`;f.beginPath();f.ellipse(r*.6,0,r*.65,r*.3,0,0,7);f.fill();f.restore()}
+    f.fillStyle='#f6c945';f.beginPath();f.arc(xf,y,r*.25,0,7);f.fill();
+  });
+}
+requestAnimationFrame(jardin);
+const al=document.createElement('canvas');al.id='alas';al.setAttribute('aria-hidden','true');document.body.appendChild(al);
+const m=al.getContext('2d');let M=[];
+function ala(col){
+  const g=m.createRadialGradient(0,0,2,0,0,36);g.addColorStop(0,'#2a1408');g.addColorStop(.35,col);g.addColorStop(.8,col);g.addColorStop(1,'#1c0d05');
+  m.fillStyle=g;m.strokeStyle='#1c0d05';m.lineWidth=1.5;
+  m.beginPath();m.moveTo(0,-2);m.bezierCurveTo(10,-34,40,-36,34,-14);m.bezierCurveTo(32,-2,14,2,0,0);
+  m.bezierCurveTo(22,0,32,14,22,24);m.bezierCurveTo(12,32,2,14,0,3);m.fill();m.stroke();
+  m.lineWidth=.6;[[30,-22],[30,-10],[20,18],[10,22]].forEach(q=>{m.beginPath();m.moveTo(0,0);m.quadraticCurveTo(q[0]/2,q[1]/3,q[0],q[1]);m.stroke()});
+  m.fillStyle='#fff';[[31,-22],[32,-15],[21,21]].forEach(q=>{m.beginPath();m.arc(q[0],q[1],1.3,0,7);m.fill()});
+}
+function volar(){
+  M=[...Array(calma?5:18)].map((_,i)=>({x:az(0,innerWidth),y:innerHeight+az(0,250),vx:az(-1,1),vy:az(-2.6,-1.2),s:az(.5,1.1),f:az(0,6),col:['#f28c18','#2f7fe0','#e8568c','#f5b81f'][i%4]}));
+}
+(function vuelo(ms=0){
+  al.width=innerWidth;al.height=innerHeight;
+  M=M.filter(b=>b.y>-60);
+  M.forEach(b=>{
+    b.x+=b.vx+Math.sin(ms/400+b.f)*1.4;b.y+=b.vy+Math.sin(ms/150+b.f);
+    const a=.15+.85*Math.abs(Math.sin(ms/90+b.f));
+    m.save();m.translate(b.x,b.y);m.rotate(b.vx*.25);m.scale(b.s,b.s);
+    [1,-1].forEach(d=>{m.save();m.scale(d*a,1);ala(b.col);m.restore()});
+    m.fillStyle='#1c0d05';m.beginPath();m.ellipse(0,3,2.5,15,0,0,7);m.fill();
+    m.beginPath();m.moveTo(-8,-23);m.lineTo(0,-11);m.lineTo(8,-23);m.stroke();
+    m.restore();
+  });
+  requestAnimationFrame(vuelo);
+})();
+new IntersectionObserver(e=>{if(e[0].isIntersecting)volar()},{threshold:.5}).observe($('carta'));
+</script>
+</body>
+</html>
